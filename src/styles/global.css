@@ -22,8 +22,6 @@ body {
   position: fixed;
   inset: 0;
   overflow: hidden;
-  display: grid;
-  place-items: center;
   background:
     radial-gradient(ellipse at 50% 40%, var(--bg-glow) 0, var(--bg) 70%),
     var(--bg);
@@ -40,24 +38,29 @@ body {
   mask-image: radial-gradient(ellipse at 50% 50%, #000 30%, transparent 80%);
 }
 
-#placeholder {
-  position: relative;
-  text-align: center;
-}
-
-#placeholder small {
+#gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   display: block;
-  font: 700 12px var(--font-mono);
-  letter-spacing: 0.08em;
-  color: var(--teal);
 }
 
-#placeholder h1 {
-  margin: 0.3em 0 0;
-  font-size: clamp(24px, 4vw, 44px);
-  font-weight: 700;
+#nogl {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 500 13px var(--font-mono);
+  opacity: 0.6;
+  text-align: center;
+  padding: 0 1rem;
+}
+
+#nogl[hidden] {
+  display: none;
 }
 
 #space {
-  height: 100vh;
+  height: 950vh;
 }
