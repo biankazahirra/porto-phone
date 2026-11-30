@@ -14,6 +14,7 @@ const hint = document.querySelector<HTMLElement>("#hint")!;
 const capSmall = document.querySelector<HTMLElement>("#cap small")!;
 const capTitle = document.querySelector<HTMLElement>("#cap b")!;
 const capSub = document.querySelector<HTMLElement>("#cap span")!;
+const rd = document.querySelector<HTMLElement>("#rd")!;
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -70,6 +71,47 @@ if (!hasWebGL()) {
 
   const first = layers[0];
   const last = layers[layers.length - 1];
+
+  type Panel = { el: HTMLElement; body: HTMLElement; app: number };
+  const panels: Panel[] = [];
+
+  function itemHtml(item: (typeof CHAPTERS)[number]["items"][number]): string {
+    switch (item.kind) {
+      case "profile":
+        return `<div style="display:flex;gap:.8em;align-items:center"><div class="av">${item.avatar}</div><div><b>${item.name}</b><p class="mut">${item.role}</p></div></div>`;
+      case "text":
+        return `<p>${item.text}</p>`;
+      case "chips":
+        return `<div class="chips">${item.chips.map((c) => `<span>${c}</span>`).join("")}</div>`;
+      case "project":
+        return `<div class="card"><b>${item.title}</b><p>${item.description}</p><p class="mut">${item.stack.join(" · ")}</p></div>`;
+      case "timeline":
+        return `<div class="tl"><small>${item.period}</small><b>${item.title}</b><p>${item.description}</p></div>`;
+      case "skill":
+        return `<div class="tg"><b>${item.name}</b><div class="sw"></div><small>${item.level}</small></div>`;
+      case "action":
+        return `<a class="tg" href="${item.href}"><b>${item.label}</b></a>`;
+      case "call":
+        return `<div class="card"><b>${item.title}</b><p class="mut">${item.from}</p></div>`;
+    }
+  }
+
+  CHAPTERS.forEach((ch, i) => {
+    const rp = document.createElement("div");
+    rp.className = "rp";
+    rp.style.setProperty("--c", ch.accent);
+    const line = specLine(ch.id);
+    rp.innerHTML = `<div class="rh"><i></i><div><small>${line.title}</small>${ch.title}</div></div><div class="rw"><div class="rb"></div></div>`;
+    const body = rp.querySelector(".rb") as HTMLElement;
+    for (const item of ch.items) {
+      const div = document.createElement("div");
+      div.className = "it";
+      div.innerHTML = itemHtml(item);
+      body.appendChild(div);
+    }
+    rd.appendChild(rp);
+    panels.push({ el: rp, body, app: i });
+  });
 
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
 
@@ -146,6 +188,20 @@ if (!hasWebGL()) {
 
     pb.style.width = `${p * 100}%`;
     hint.style.opacity = p < 0.02 ? "1" : "0";
+
+    rd.style.opacity = String(k);
+    rd.classList.toggle("on", k > 0.8);
+    for (const panel of panels) {
+      panel.el.style.visibility = panel.app === ai ? "visible" : "hidden";
+    }
+    const activePanel = panels.find((panel) => panel.app === ai);
+    if (activePanel && k > 0) {
+      const its = activePanel.body.querySelectorAll<HTMLElement>(".it");
+      const c = Math.ceil(clamp01((t2 - 0.1) / 0.4) * its.length);
+      its.forEach((q, n) => q.classList.toggle("on", n < c));
+      const rw = activePanel.el.querySelector<HTMLElement>(".rw")!;
+      activePanel.body.style.transform = `translateY(${-Math.max(0, activePanel.body.scrollHeight - rw.clientHeight + 16) * clamp01((t2 - 0.5) / 0.35)}px)`;
+    }
 
     if (p < 0.1) cap("INTRO", "Hello.", "Scroll to open me up.");
     else if (p < S0) cap("TEARDOWN", "Let's look inside.", "Every component is a chapter of my CV.");
