@@ -70,3 +70,14 @@ A CV site where scrolling drives a realistic 3D phone that wakes, unlocks, and o
 ## Phase gates
 
 Phase 0 through Phase 6 as listed in the PRD. Each phase ends with a report and a stop for approval.
+
+## v2 Teardown (supersedes v1 sections above)
+
+PRD v2 replaces the realistic phone with a stylized teardown device built from code.
+
+- Seven to nine procedural layers: back cover, camera, battery, storage, SoC, antenna, display, SIM, front glass.
+- Six chapters map to components: SIM Profile, SoC Skills, Battery Experience, Storage Education, Display Projects, Antenna Contact.
+- Dark blueprint theme: `#070b12` background, grid, Space Grotesk body, JetBrains Mono labels, one accent per chapter.
+- Spec labels are computed from `cv.ts` so counts never drift.
+- Desktop Option B unchanged: device left, reader panel right. Mobile uses a bottom sheet.
+- No model files; initial payload target under 2 MB.

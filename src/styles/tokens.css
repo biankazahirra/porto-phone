@@ -1,24 +1,18 @@
 :root {
-  --bg: #ffe8c2;
-  --bg-2: #ffc2d6;
-  --bg-3: #b9e4ff;
-  --ink: #2b1d3a;
-  --coral: #ff6b6b;
+  --bg: #070b12;
+  --bg-glow: #13203a;
+  --ink: #e8eef5;
+  --grid: rgba(94, 234, 212, 0.06);
+  --panel: rgba(12, 18, 28, 0.88);
+  --line: rgba(255, 255, 255, 0.12);
 
-  --app-profile: #ff7a9a;
-  --app-projects: #7c9cff;
-  --app-experience: #ffb347;
-  --app-skills: #3ddc84;
-  --app-contact: #34c759;
+  --teal: #5eead4;
+  --blue: #60a5fa;
+  --amber: #fbbf24;
+  --lime: #a3e635;
+  --violet: #a78bfa;
+  --rose: #fb7185;
 
-  --font-sans: "Fredoka", system-ui, sans-serif;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #1e1534;
-    --bg-2: #3b1d4d;
-    --bg-3: #12304a;
-    --ink: #fff3e0;
-  }
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
 }

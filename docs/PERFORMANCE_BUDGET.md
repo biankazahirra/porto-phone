@@ -1,10 +1,8 @@
 # Performance Budget
 
-## Targets (from PRD section 8)
+## Targets (PRD v2 section 11)
 
-- First meaningful load under 3 s on a typical 4G connection.
-- Total initial payload under 5 MB.
-- 3D model under 2 MB compressed.
+- Initial payload under 2 MB, no model files.
 - 60 fps on a modern laptop.
 - 30+ fps on a mid-range phone.
 - Lighthouse Accessibility 90+.
@@ -14,9 +12,8 @@
 ## Levers
 
 - Device pixel ratio capped at 2.
-- Shadow map resolution at most 1024.
-- Depth of field disabled on mobile and on low frame rate.
-- Environment map at most 1k.
-- Phone geometry procedural, no texture atlas larger than 1024.
-- App UI is DOM, not a texture, so text costs no GPU memory.
-- Phone body text at least 14px equivalent; reader panel at least 17px on desktop.
+- Procedural geometry only; no `.glb`, no texture atlas.
+- Layer count 7 to 9; edge lines share one material per accent.
+- Labels are DOM, not 3D text.
+- Panel body text at least 17px desktop, 15px mobile.
+- Mobile renders the device at 0.5 scale and hides inactive labels.

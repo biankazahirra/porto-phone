@@ -1,163 +1,145 @@
-# PRD: Scrollytelling Smartphone Portfolio
+# PRD v2: Teardown Portfolio (Scrollytelling Device)
 
-*Owner: \[Your Name\] · Role focus: IT / Software · Language: English · Status: Draft v1, awaiting approval*
+*Owner: \[Your Name\] · Field: IT / Software · Language: English · Status: Draft v2, replaces the realistic-phone PRD*
 
 ## 1. Overview
 
-An interactive CV website where the visitor scrolls to "use" a realistic 3D smartphone. The phone wakes up, unlocks, and opens apps that each reveal one part of the CV. The goal is to show craft (3D, motion, front-end skill) while keeping the CV content fast to reach.
+A CV website where the visitor scrolls to **take a device apart**. Each internal component is a chapter of the CV, and each component is chosen because its real-world job mirrors what that CV section says about me. Labels on the exploded parts are "spec sheet" lines built from my real CV data, so the visitor gets a summary of my profile before opening any chapter.
 
-The concept from the prototype is **approved**. This PRD upgrades it to a more **realistic** look and feel and defines how we build it in phases.
+This version drops the realistic phone. The device is a **stylized, generic teardown model** with a dark blueprint look, built from code (no heavy 3D model).
 
-## 2. Goals and non-goals
+## 2. What changed from v1
+
+| Topic | v1 | v2 |
+| --- | --- | --- |
+| Visual idea | Realistic phone, apps on a screen | Exploded device, components as CV chapters |
+| Mapping | Apps to CV sections | Component function to CV meaning (see section 4) |
+| Look | Playful pastel to realistic | Dark blueprint, mono labels, one accent per chapter |
+| 3D asset | `.glb` model | Procedural layers (plates, chips, rings), no model file |
+| Labels | Names only | Spec-sheet labels with real CV data |
+| Chapters | 5 | 6 (Education split from Experience) |
+
+Unchanged and approved: scroll-driven story, **Option B** desktop layout (device left, large-text reader panel right), mobile bottom sheet, Skip to Contact.
+
+## 3. Goals and non-goals
 
 **Goals**
 
-- Memorable first impression for recruiters and hiring managers in IT.
-- Realistic phone: believable materials, lighting, reflections, and OS-style UI.
-- Every CV section reachable in at most 2 interactions, even for impatient visitors.
-- Works on desktop and mobile, with graceful fallback.
+- Memorable, unique first impression for IT recruiters and engineers.
+- Every metaphor is explained: the visitor must understand *why* a component represents a CV section.
+- CV content readable in large type, reachable in at most 2 interactions.
+- Fast and light: no large model files.
 
 **Non-goals**
 
-- No CMS or backend in v1.
-- No copying of any real brand's logos, icons, or exact UI (we design a *generic modern flagship* phone to avoid trademark issues).
-- No features outside this PRD without approval (see section 9).
+- No real brand logos or exact copies of any real device.
+- No backend or CMS in v1.
+- No features outside this PRD without approval (see section 10).
 
-## 3. Target users
+## 4. Component to CV mapping (core of the concept)
 
-| User | Need |
-| --- | --- |
-| Recruiter | Find skills, experience, and contact in under 30 seconds |
-| Hiring manager / engineer | See real project quality and technical depth |
-| Peer / client | Be impressed, remember the site |
+| # | Component | CV section | Why it fits | Spec-label example (data comes from the CV) |
+| --- | --- | --- | --- | --- |
+| 1 | **SIM card** | Profile | A SIM is the identity on the network | `SIM · IDENTITY` / Your Name · Indonesia |
+| 2 | **SoC chip** | Skills | The chip decides what a device can do | `SoC · 8 CORES` / JS, Python, React, SQL |
+| 3 | **Battery** | Experience | Each role is a charge cycle; runtime is experience | `BATTERY · 2 CYCLES` / 1 role + 1 internship |
+| 4 | **Storage** | Education | Where knowledge is stored | `STORAGE · B.Sc. INFORMATICS` / GPA 3.7, 3 certificates |
+| 5 | **Display** | Projects | The display shows what the device produces | `DISPLAY · 3 PROJECTS` / rendered, shipped, live |
+| 6 | **Antenna** | Contact | No signal, no connection | `ANTENNA · SIGNAL: STRONG` / reply within 24h |
 
-## 4. Experience flow (scenes)
+Decorative layers (no CV meaning, dimmed): back cover, camera module, front glass. The camera is intentionally decorative because there is no honest CV match.
 
-1. **Idle**: phone rests on a surface, screen off, soft reflections.
-2. **Wake**: phone lifts and turns to the camera, screen turns on.
-3. **Lock screen**: time, date, notification "Hi, I'm \[Name\] 👋".
-4. **Home screen**: app grid, scroll or tap to open an app.
-5. **Apps** (each opens with a zoom-from-icon animation):
-   - **Profile** (Contacts): who I am, summary, location.
-   - **Projects** (Gallery): case-study cards with stack tags and links.
-   - **Experience** (Notes): work and education timeline.
-   - **Skills** (Settings): toggles and levels.
-   - **Contact** (Phone): email, LinkedIn, GitHub, Download CV.
-6. **Outro**: phone returns to rest, call-to-action visible.
+**Rule:** labels are generated from the CV data file (for example core count = number of skills), so the numbers can never drift from the content.
 
-Always available: **Skip to Contact** button and a plain, scannable HTML version of the CV for accessibility and SEO.
+## 5. Experience flow
 
-## 5. What "more realistic" means (requirements)
+1. **Intro**: device rests showing its back, then lifts and turns.
+2. **Teardown**: layers separate along depth, spec labels fade in.
+3. **Chapters 1 to 6** (order: Profile, Skills, Experience, Education, Projects, Contact). Per chapter: the focused layer moves forward and glows, the others dim, a one-line "why this component" appears, then the reader panel reveals items one by one and scrolls if content is long.
+4. **Outro**: Contact stays open with the call-to-action.
 
-- **Model**: detailed generic phone with rounded frame, camera module, buttons, speaker grille, and USB-C port.
-- **Materials (PBR)**: metal frame, glass front and back with correct roughness, metalness, and clearcoat.
-- **Lighting**: HDRI environment map, soft key light, contact shadow on the surface, subtle screen glow.
-- **Screen**: real UI mapped onto the 3D screen (no crossfade swap), with correct perspective, glass reflection overlay, and slight bloom.
-- **OS-style UI**: status bar, dynamic cutout, blur (frosted glass), spring-based animations, home indicator.
-- **Camera work**: depth of field and gentle handheld-style drift, not static.
-- **Motion feel**: smoothed scrolling and easing curves that feel physical.
+Always available: **Skip to Contact**, progress bar, and a semantic plain-HTML CV for accessibility and SEO.
 
-## 6. Technical approach
+## 6. Layout requirements
+
+- **Desktop (900px and up)**: device shifts left, caption slides right, reader panel on the right with text of at least 17px.
+- **Mobile**: device shrinks to the upper half, reader panel is a bottom sheet (about 42% height, text of at least 15px), only the focused label is shown.
+- Fallbacks: no WebGL shows the content in the panel only; `prefers-reduced-motion` shows a static exploded image with the same content.
+
+## 7. Visual direction
+
+Dark blueprint: near-black blue background with faint grid, thin glowing edges, monospace labels (JetBrains Mono) with a clean sans for body (Space Grotesk). One accent per chapter: teal (Profile), blue (Skills), amber (Experience), lime (Education), violet (Projects), rose (Contact). Light mode is not in v1.
+
+## 8. Technical approach
 
 | Area | Choice |
 | --- | --- |
-| Build | Vite + vanilla TypeScript (or React + React Three Fiber, decision in Phase 0) |
-| 3D | Three.js, GLTF model (.glb, Draco compressed), HDRI environment |
-| Screen mapping | CSS3DRenderer or live canvas/HTML texture on the screen mesh |
-| Scroll and motion | GSAP + ScrollTrigger, Lenis for smooth scroll |
+| Build | Vite + TypeScript (vanilla Three.js) |
+| 3D | Procedural layers: extruded rounded plates, boxes, cylinders, edge lines |
+| Content | One typed `cv.ts` / JSON file drives panel items and spec labels |
+| Motion | Scroll progress with smoothing (Lenis + GSAP ScrollTrigger from Phase 3) |
 | Hosting | Vercel or Netlify (static) |
-| Fallback | 2D phone layout if WebGL is unavailable or `prefers-reduced-motion` is on |
 
-**Important constraint:** the quick prototype was published as a single self-contained page. A realistic build with a `.glb`, HDRI, and modules needs a proper project and hosting, and we will deliver it as a downloadable project plus a hosted preview where possible.
+## 9. Phases
 
-## 7. Phases
-
-> **Working rule:** I complete **one phase at a time**, then **stop**, show the result with a checklist, and wait for your approval before starting the next phase. Phases are not started or merged without your go-ahead.
+> **Working rule:** one phase at a time. After each phase, stop, show the result with a pass/fail checklist, and wait for approval. No phase starts without a go-ahead.
 
 ### Phase 0: Foundation and decisions
 
-- Finalize stack (vanilla vs React Three Fiber), folder structure, and design tokens.
-- Choose the phone model approach (see open questions).
-- Draft the **English** content for all five apps (placeholder text you replace).
-- Define performance budgets.
+Stack, project skeleton, `cv.ts` data schema, design tokens, performance budget, English content outline. **Exit:** stack, schema, and content outline approved.
 
-**Deliverable:** project skeleton, content outline, decisions log. **Exit criteria:** you approve the stack, content outline, and model approach.
+### Phase 1: Teardown scene
 
-### Phase 1: Realistic 3D phone and scene
+Layer system (7 to 9 layers), materials, lighting, intro lift, explode and re-assemble on scroll. **Exit:** the teardown looks and feels right; layers are readable and not cluttered.
 
-- Load the phone model, set up PBR materials, HDRI, shadows, and contact surface.
-- Idle-to-wake animation driven by scroll (basic).
+### Phase 2: Spec-sheet labels and focus system
 
-**Deliverable:** a scene where the phone looks convincing and responds to scroll. **Exit criteria:** you approve the look of the phone, materials, and lighting.
+Data-driven labels, per-chapter focus (pull forward, glow, dim others), "why this component" lines, label collision handling. **Exit:** every label is understandable without explanation.
 
-### Phase 2: Live screen on the 3D phone
+### Phase 3: Reader panel and scroll choreography
 
-- Map the HTML/canvas UI onto the screen mesh, remove the crossfade.
-- Build lock screen, home screen, status bar, and app-open transition.
+Desktop panel, mobile bottom sheet, item reveal and in-panel scroll, camera moves, pacing, Skip to Contact, tap-to-jump. **Exit:** the full six-chapter flow works on desktop and mobile with placeholder content.
 
-**Deliverable:** seamless transition from 3D object to usable screen. **Exit criteria:** you approve screen quality, UI style, and transitions.
+### Phase 4: Real content (English)
 
-### Phase 3: Scroll choreography
+Final copy, projects with links, CV PDF download, polish of each chapter. **Exit:** content, copy, and details approved.
 
-- Full timeline with GSAP ScrollTrigger and Lenis: camera paths, depth of field, scene pacing.
-- Tap-to-jump from home screen, "Skip to Contact".
+### Phase 5: Performance, accessibility, fallbacks
 
-**Deliverable:** the complete scroll story, with placeholder content. **Exit criteria:** you approve pacing and camera moves.
+Adaptive quality, loading screen, semantic HTML CV, keyboard navigation, reduced-motion and no-WebGL paths. **Exit:** targets in section 11 met.
 
-### Phase 4: App content and polish (English)
+### Phase 6: QA, deploy, handoff
 
-- Build the five apps with your real content, case-study cards, timeline, skill toggles, and contact actions.
-- Downloadable CV (PDF) link.
+Cross-browser tests, SEO and social preview, deploy, README on editing content. **Exit:** launch approved.
 
-**Deliverable:** all sections with final English copy. **Exit criteria:** you approve content, copy, and visual details.
-
-### Phase 5: Mobile, performance, and accessibility
-
-- Mobile layout and touch behavior, adaptive quality (pixel ratio, shadows).
-- Lazy loading, model compression, loading screen.
-- Reduced-motion and no-WebGL fallback, keyboard navigation, semantic HTML version for SEO.
-
-**Deliverable:** stable experience on mid-range phones and laptops. **Exit criteria:** performance and accessibility targets met (section 8).
-
-### Phase 6: QA, deployment, and handoff
-
-- Cross-browser testing (Chrome, Safari, Firefox, Android Chrome, iOS Safari).
-- SEO and social preview, analytics (optional), deploy, documentation on how to edit content.
-
-**Deliverable:** live site and a short README. **Exit criteria:** you approve launch.
-
-## 8. Success metrics
-
-- First meaningful load under 3 s on a typical 4G connection (loading screen allowed for the 3D model).
-- Total initial payload under 5 MB, model under 2 MB compressed.
-- 60 fps on a modern laptop, 30+ fps on a mid-range phone.
-- Lighthouse: Accessibility 90+, SEO 90+.
-- Contact or CV download reachable in 2 interactions.
-
-## 9. Parking lot: ideas needing your approval
-
-None of these will be built unless you say yes.
+## 10. Parking lot (needs approval, not built by default)
 
 | # | Idea | Effort | Risk |
 | --- | --- | --- | --- |
-| A | Subtle UI sound effects with a mute toggle | Low | Can annoy visitors |
-| B | Gyroscope tilt of the phone on mobile | Low | iOS permission prompt |
-| C | Dark/light mode toggled from the Settings app | Low | None |
-| D | Easter eggs (Camera shows my photo, Calculator "years of experience") | Low | None |
-| E | Lock screen wallpaper that changes with the visitor's time of day | Low | None |
-| F | Deeper case-study pages opened from Projects | Medium | More content to write |
-| G | Auto-generated short "loading" animation of the phone booting | Low | Slower perceived load |
+| A | Subtle UI sound with mute | Low | Can annoy |
+| B | Re-assemble animation at the end (device closes up) | Medium | Longer scroll |
+| C | Light mode | Medium | Extra design pass |
+| D | Hover/tap a part to see a tiny "datasheet" tooltip | Low | None |
+| E | Gyroscope tilt on mobile | Low | iOS permission prompt |
+| F | Software-layer alternative (UI, logic, data, network) as a second theme | High | Concept split |
 
-## 10. Open questions
+## 11. Success metrics
 
-1. **Phone model:** build a custom generic model, or use a free/licensed `.glb` (needs license check)?
-2. **Stack:** vanilla Three.js or React Three Fiber (do you prefer React)?
-3. **Visual direction:** keep the playful palette (coral, pastel) on a realistic phone, or move to a more premium/neutral look?
-4. **Hosting:** do you already have a domain and a preferred host?
-5. **Content:** do you have a photo, CV PDF, and project links ready, or should I use placeholders until Phase 4?
+- Initial payload under 2 MB (no model files).
+- 60 fps on a modern laptop, 30+ fps on a mid-range phone.
+- Lighthouse Accessibility 90+, SEO 90+.
+- Contact or CV download reachable in 2 interactions.
+- In a quick test, a first-time visitor can explain why "battery = experience" without help.
 
-## 11. Risks
+## 12. Open questions
 
-- Realistic 3D can be heavy on low-end devices, mitigated by adaptive quality and a 2D fallback.
-- Model licensing, mitigated by a custom or clearly licensed model.
-- Scope creep, mitigated by the parking lot and phase approvals.
+1. Is the dark blueprint direction final, or should a lighter option be explored?
+2. Do you want the re-assemble ending (parking lot B)?
+3. Which real data should feed the spec labels (skill count, roles, certificates, projects)?
+4. Hosting and domain preference?
+
+## 13. Risks
+
+- Teardown can feel long or confusing, mitigated by one explode scene and a short "why" line per chapter.
+- Label clutter on small screens, mitigated by showing only the focused label on mobile.
+- Metaphor fatigue, mitigated by keeping the reader panel plain and highly readable.

@@ -14,6 +14,10 @@
 | 10 | 2026-11-30 | Mobile: no reader panel, phone zooms to fit, content scrolls inside the screen | Approved in the supplementary decisions |
 | 11 | 2026-11-30 | Content lives in one typed `CV_APPS` config with item kinds | User edits copy without touching logic |
 | 12 | 2026-11-30 | Desktop breakpoint 900px | From the approved reference prototype |
+| 13 | 2026-11-30 | PRD v2 replaces the realistic phone with a procedural teardown device | User changed direction; no model files |
+| 14 | 2026-11-30 | Six chapters: Profile, Skills, Experience, Education, Projects, Contact | Education split from Experience in v2 |
+| 15 | 2026-11-30 | Dark blueprint visual identity, one accent per chapter | PRD v2 section 7; playful pastel retired |
+| 16 | 2026-11-30 | Spec labels are computed from `cv.ts` data | Numbers cannot drift from content |
 
 ## Open
 
