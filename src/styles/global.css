@@ -16,10 +16,56 @@ body {
   font-family: var(--font-sans);
 }
 
-.boot {
-  min-height: 100svh;
+#stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 20%, var(--bg-2), transparent 45%),
+    radial-gradient(circle at 85% 80%, var(--bg-3), transparent 45%),
+    var(--bg);
+}
+
+#gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#space {
+  height: 800vh;
+}
+
+#loading {
+  position: absolute;
+  inset: 0;
   display: grid;
-  place-content: center;
-  gap: 0.5rem;
-  text-align: center;
+  place-items: center;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+#fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+#fallback[hidden],
+#loading[hidden],
+#gl[hidden] {
+  display: none;
+}
+
+.fallback-phone {
+  width: min(33vh, 82vw);
+  aspect-ratio: 0.484;
+  background: var(--coral);
+  border-radius: 17% / 8%;
+  box-shadow:
+    0 2.5em 3em -1em rgba(0, 0, 0, 0.35),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.3);
 }
