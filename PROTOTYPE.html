@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Portofolio · Scrollytelling HP</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffe8c2;--bg2:#ffc2d6;--bg3:#b9e4ff;--ink:#2b1d3a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1e1534;--bg2:#3b1d4d;--bg3:#12304a;--ink:#fff3e0}}
+:root[data-theme="dark"]{--bg:#1e1534;--bg2:#3b1d4d;--bg3:#12304a;--ink:#fff3e0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:Fredoka,system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+#space{height:800vh}
+#stage{position:fixed;inset:0;overflow:hidden;background:radial-gradient(circle at 15% 20%,var(--bg2),transparent 45%),radial-gradient(circle at 85% 80%,var(--bg3),transparent 45%),var(--bg)}
+#gl{position:absolute;inset:0;width:100%;height:100%}
+#cap{position:absolute;z-index:5;left:max(4vw,24px);top:50%;transform:translateY(-50%);width:min(30vw,380px)}
+#cap b{display:block;font-size:clamp(28px,3.4vw,52px);line-height:1.05;font-weight:700}
+#cap span{display:block;margin-top:10px;font-size:clamp(15px,1.4vw,20px);opacity:.75}
+#hint{position:absolute;z-index:5;bottom:calc(3vh + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;font-weight:600;animation:bob 1.4s infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+#skip{position:absolute;z-index:6;right:max(3vw,16px);top:calc(2vh + env(safe-area-inset-top,0px));border:0;border-radius:99px;padding:.6em 1.1em;font:600 14px Fredoka,system-ui,sans-serif;background:var(--ink);color:var(--bg);cursor:pointer}
+@media(max-width:899px){#cap{left:0;right:0;top:calc(2.5vh + env(safe-area-inset-top,0px));width:auto;transform:none;text-align:center;padding:0 70px 0 16px}#cap b{font-size:22px}#cap span{font-size:13px;margin-top:2px}}
+#phone{position:absolute;left:50%;top:50%;--ph:min(68vh,170vw);--pw:calc(var(--ph)*.484);width:var(--pw);height:var(--ph);margin:calc(var(--ph)/-2) 0 0 calc(var(--pw)/-2);font-size:calc(var(--pw)/20);background:#ff6b6b;border-radius:calc(var(--pw)*.17);padding:calc(var(--pw)*.035);box-sizing:border-box;box-shadow:0 2.5em 3em -1em rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.3);transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));opacity:0;will-change:transform}
+#screen{position:relative;width:100%;height:100%;border-radius:calc(var(--pw)*.135);overflow:hidden;background:#0b0b12;color:#2b1d3a}
+.L{position:absolute;inset:0}
+#off{background:#0b0b12;z-index:9}
+#notch{position:absolute;z-index:11;top:.7em;left:50%;width:4.2em;height:1.2em;margin-left:-2.1em;border-radius:1em;background:#000}
+#sb{position:absolute;z-index:10;top:.55em;left:1.4em;right:1.4em;display:flex;justify-content:space-between;font-size:.8em;font-weight:700;color:#fff;mix-blend-mode:difference}
+#lock{z-index:3;background:linear-gradient(160deg,#7c5cff,#ff6fa5 60%,#ffb86b);color:#fff;text-align:center;padding-top:5em}
+#lock .t{font-size:4.4em;font-weight:700;line-height:1}
+#lock .d{opacity:.9;margin-top:.3em}
+.notif{margin:2.2em 1em 0;background:rgba(255,255,255,.85);color:#2b1d3a;border-radius:1.2em;padding:.9em 1em;text-align:left;transform:translateY(-3em) scale(.9);opacity:0;transition:.5s cubic-bezier(.3,1.6,.5,1)}
+.notif.on{transform:none;opacity:1}
+.notif small{opacity:.6}
+.up{position:absolute;bottom:2.2em;left:0;right:0;font-size:.85em;opacity:.85;animation:bob 1.4s infinite}
+#home{z-index:2;background:linear-gradient(170deg,#ffd9a8,#ffb3c7 50%,#a8d8ff);padding:3.4em 1.1em 0;opacity:0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1em .7em}
+.ap{text-align:center;font-size:.72em;font-weight:600;cursor:pointer}
+.ic{aspect-ratio:1;border-radius:28%;display:grid;place-items:center;font-size:2.6em;background:var(--c,#fff);box-shadow:0 .3em .6em rgba(0,0,0,.18);margin-bottom:.3em}
+.ap.w .ic{animation:wig .4s}
+@keyframes wig{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.dock{position:absolute;left:.8em;right:.8em;bottom:1.4em;display:grid;grid-template-columns:repeat(4,1fr);gap:.7em;padding:.7em;background:rgba(255,255,255,.4);border-radius:1.8em}
+.dock .ap{font-size:.72em}.dock .ic{margin:0}
+.app{z-index:4;background:#fffaf0;visibility:hidden;padding-top:3em;overflow:hidden}
+.app header{position:absolute;top:0;left:0;right:0;padding:2.6em 1.2em .8em;background:var(--c);color:#fff;font-weight:700;font-size:1.15em;border-radius:0 0 1.2em 1.2em;z-index:2;box-shadow:0 .3em .8em rgba(0,0,0,.15)}
+.app .body{padding:4.6em 1.1em 2em;display:flex;flex-direction:column;gap:.9em}
+.it{opacity:0;transform:translateY(1.2em);transition:.45s cubic-bezier(.3,1.4,.5,1)}
+.it.on{opacity:1;transform:none}
+.app h2{margin:.2em 0 0;font-size:1.6em}.app p{margin:.2em 0;font-size:.95em;line-height:1.45}.mut{opacity:.65}
+.av{width:4.6em;height:4.6em;border-radius:50%;background:var(--c);display:grid;place-items:center;font-size:2.4em;margin:0 auto .2em;box-shadow:0 .2em 0 rgba(0,0,0,.12)}
+.app h2,.app .mut{text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:.4em}.chips span{background:#fff;border:2px solid var(--c);border-radius:99px;padding:.25em .7em;font-size:.85em;font-weight:600}
+.card{background:#fff;border-radius:1.1em;padding:.9em 1em;border-left:.5em solid var(--c);box-shadow:0 .25em .6em rgba(0,0,0,.08)}
+.card b{font-size:1.05em}
+.tl{display:flex;gap:.8em;background:#fff;border-radius:1.1em;padding:.9em 1em;box-shadow:0 .25em .6em rgba(0,0,0,.08)}
+.tl i{flex:none;width:.9em;height:.9em;border-radius:50%;background:var(--c);margin-top:.35em}
+.tl small{color:var(--c);font-weight:700}.tl b{display:block}
+.tg{display:flex;align-items:center;gap:.7em;background:#fff;border-radius:1em;padding:.7em 1em;font-weight:600}
+.tg b{flex:1}.tg small{opacity:.6;font-weight:400}
+.sw{width:2.6em;height:1.5em;border-radius:99px;background:#d6d0dd;position:relative;transition:.4s .25s}
+.sw:after{content:"";position:absolute;top:.17em;left:.17em;width:1.16em;height:1.16em;border-radius:50%;background:#fff;transition:.4s .25s}
+.on .sw{background:#3ddc84}.on .sw:after{left:1.27em}
+.btn{display:block;text-align:center;text-decoration:none;color:#2b1d3a;background:#fff;border:2px solid #2b1d3a;border-radius:99px;padding:.8em;font-weight:700;box-shadow:0 .25em 0 #2b1d3a}
+.btn.g{background:#3ddc84}
+#bar{position:absolute;z-index:10;bottom:.5em;left:50%;width:35%;margin-left:-17.5%;height:.35em;border-radius:9px;background:#fff;mix-blend-mode:difference}
+</style></head>
+<body>
+<div id="stage">
+ <canvas id="gl"></canvas>
+ <div id="cap"><b></b><span></span></div>
+ <button id="skip">Lompat ke Kontak ⏭</button>
+ <div id="hint">Scroll ↓</div>
+ <div id="phone"><div id="screen">
+  <div id="notch"></div>
+  <div id="sb"><span id="clk">09:41</span><span id="bat">🔋 100%</span></div>
+  <div class="L" id="off"></div>
+  <div class="L" id="lock"><div class="t" id="lt">09:41</div><div class="d" id="ld"></div>
+   <div class="notif" id="nf"><small>💬 PESAN · sekarang</small><br><b>Halo, aku Nama Kamu 👋</b><br>Yuk lihat portofolioku!</div>
+   <div class="up">↑ geser ke atas</div></div>
+  <div class="L" id="home"><div class="grid" id="grid"></div><div class="dock" id="dock"></div></div>
+  <div id="apps"></div>
+  <div id="bar"></div>
+ </div></div>
+</div>
+<div id="space"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ez=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const tl=(d,t,s)=>`<div class="tl"><i></i><div><small>${d}</small><b>${t}</b><p>${s}</p></div></div>`;
+const pj=(c,t,s,tg)=>`<div class="card" style="--c:${c}"><b>${t}</b><p>${s}</p><div class="chips" style="margin-top:.5em">${tg.map(x=>`<span>${x}</span>`).join('')}</div></div>`;
+const sk=(n,l)=>`<div class="tg"><b>${n}</b><small>${l}</small><i class="sw"></i></div>`;
+/* ====== GANTI ISI CV KAMU DI SINI ====== */
+const APPS=[
+{n:'Profil',e:'👤',c:'#ff7a9a',cap:'Kenalan dulu yuk',it:[
+ '<div class="av" style="--c:#ffd1dc">🧑‍💻</div><h2>Nama Kamu</h2><p class="mut">IT Enthusiast · Full-Stack Developer</p>',
+ '<p>Halo! Aku suka membangun produk digital yang rapi, cepat, dan menyenangkan dipakai. Ganti teks ini dengan perkenalanmu.</p>',
+ '<div class="chips" style="--c:#ff7a9a"><span>📍 Indonesia</span><span>☕ Pecinta kopi</span><span>🎮 Gamer</span><span>🚀 Fast learner</span></div>']},
+{n:'Galeri Proyek',e:'🖼️',c:'#7c9cff',cap:'Proyek yang pernah kubuat',it:[
+ pj('#7c9cff','🛒 Toko Online','E-commerce dengan keranjang dan pembayaran.',['React','Node.js','MySQL']),
+ pj('#ffb347','📊 Dashboard Analitik','Visualisasi data penjualan secara real-time.',['Vue','Python','Chart.js']),
+ pj('#3ddc84','🤖 Chatbot Kampus','Asisten tanya-jawab untuk mahasiswa baru.',['Python','NLP','API'])]},
+{n:'Catatan Karier',e:'📝',c:'#ffb347',cap:'Pengalaman dan pendidikan',it:[
+ tl('2024 – sekarang','Junior Developer · Perusahaan A','Membangun fitur web dan memperbaiki performa aplikasi.'),
+ tl('2023','Magang IT Support · Perusahaan B','Mengelola jaringan dan membantu pengguna internal.'),
+ tl('2020 – 2024','S1 Teknik Informatika · Universitas C','Fokus pada rekayasa perangkat lunak. IPK 3.7.')]},
+{n:'Pengaturan Skill',e:'⚙️',c:'#3ddc84',cap:'Nyalakan semua skill-nya!',it:[
+ sk('JavaScript / TypeScript','Mahir'),sk('React dan Vue','Mahir'),sk('Node.js','Menengah'),sk('Python','Menengah'),sk('SQL dan Database','Menengah'),sk('Git dan Docker','Dasar+'),sk('UI/UX (Figma)','Dasar+')]},
+{n:'Telepon',e:'📞',c:'#34c759',cap:'Ayo ngobrol dan kolaborasi',it:[
+ '<div class="av" style="--c:#c9f5d9">📞</div><h2>Ayo kolaborasi! 🚀</h2><p class="mut">Panggilan masuk dari: Rekruter Impian 😄</p>',
+ '<a class="btn g" href="mailto:halo@email.com">✉️ Kirim Email</a>',
+ '<a class="btn" href="#">💬 WhatsApp</a>','<a class="btn" href="#">⬇️ Unduh CV (PDF)</a>','<a class="btn" href="#">🐙 GitHub · 💼 LinkedIn</a>']}
+];
+const COL=['#ff7a9a','#7c9cff','#ffb347','#3ddc84','#34c759'];
+const S0=.30,SG=.14;
+/* build UI */
+$('#grid').innerHTML=APPS.map((a,i)=>`<div class="ap" data-i="${i}"><div class="ic" style="--c:${COL[i]}">${a.e}</div>${a.n.split(' ')[0]}</div>`).join('')+
+ [['🎵','Musik','#c58bff'],['📷','Kamera','#555'],['🗺️','Peta','#6ad1ff']].map(d=>`<div class="ap dec"><div class="ic" style="--c:${d[2]}">${d[0]}</div>${d[1]}</div>`).join('');
+$('#dock').innerHTML=['📞','💬','🌐','🎧'].map(e=>`<div class="ap dec"><div class="ic" style="--c:#fff">${e}</div></div>`).join('');
+$('#apps').innerHTML=APPS.map(a=>`<section class="L app" style="--c:${a.c}"><header>${a.e} ${a.n}</header><div class="body">${a.it.map(h=>`<div class="it">${h}</div>`).join('')}</div></section>`).join('');
+const panels=[...document.querySelectorAll('.app')],icons=[...document.querySelectorAll('#grid .ap')];
+let org=[];
+const maxS=()=>document.documentElement.scrollHeight-innerHeight;
+function measure(){org=icons.slice(0,5).map(a=>{const i=a.firstChild;return[a.offsetLeft+i.offsetWidth/2,a.offsetTop+i.offsetHeight/2]})}
+icons.slice(0,5).forEach((a,i)=>a.onclick=()=>scrollTo({top:(S0+i*SG+.08)*maxS(),behavior:'smooth'}));
+document.querySelectorAll('.dec').forEach(d=>d.onclick=()=>{d.classList.remove('w');void d.offsetWidth;d.classList.add('w')});
+$('#skip').onclick=()=>scrollTo({top:(S0+4*SG+.1)*maxS(),behavior:'smooth'});
+/* clock */
+const tick=()=>{const d=new Date(),t=d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}).replace('.',':');$('#clk').textContent=t;$('#lt').textContent=t;$('#ld').textContent=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'})};tick();setInterval(tick,20000);
+/* three.js */
+let flat=matchMedia('(prefers-reduced-motion:reduce)').matches,R,scene,cam,phone3,shapes=[];
+try{R=new THREE.WebGLRenderer({canvas:$('#gl'),alpha:true,antialias:true});}catch(e){flat=true}
+if(R&&!flat){
+ R.setPixelRatio(Math.min(devicePixelRatio,2));
+ scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(35,1,.1,50);cam.position.z=6.77;
+ scene.add(new THREE.AmbientLight(0xffffff,.8));const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(2,3,4);scene.add(dl);
+ const rr=(w,h,r)=>{const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s};
+ phone3=new THREE.Group();
+ const bg=new THREE.ExtrudeGeometry(rr(1.4,2.9,.24),{depth:.14,bevelEnabled:true,bevelThickness:.03,bevelSize:.03,bevelSegments:4,curveSegments:14});bg.translate(0,0,-.07);
+ phone3.add(new THREE.Mesh(bg,new THREE.MeshStandardMaterial({color:0xff6b6b,roughness:.35})));
+ const sc=new THREE.Mesh(new THREE.ShapeGeometry(rr(1.3,2.8,.19),14),new THREE.MeshBasicMaterial({color:0x0b0b12}));sc.position.z=.103;phone3.add(sc);
+ const nt=new THREE.Mesh(new THREE.CircleGeometry(.05,16),new THREE.MeshBasicMaterial({color:0x222233}));nt.position.set(0,1.27,.105);phone3.add(nt);
+ scene.add(phone3);
+ [[new THREE.IcosahedronGeometry(.3),0xffd23f,-2.2,1.3],[new THREE.TorusGeometry(.28,.1,12,24),0x6ad1ff,2.3,.9],[new THREE.OctahedronGeometry(.28),0x3ddc84,-2,-1.3],[new THREE.TorusKnotGeometry(.2,.07,48,8),0xc58bff,2.1,-1.2]].forEach((d,i)=>{const m=new THREE.Mesh(d[0],new THREE.MeshStandardMaterial({color:d[1],roughness:.4}));m.userData={x:d[2],y:d[3],sp:1+i*.3};scene.add(m);shapes.push(m)});
+}
+function resize(){if(R&&!flat){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}measure()}
+addEventListener('resize',resize);
+/* state */
+let tg=0,cur=0,mx=0,my=0,tx=0,ty=0,lastCap='';
+addEventListener('scroll',()=>tg=scrollY/Math.max(1,maxS()));
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1});
+const cap=(a,b)=>{if(a+b===lastCap)return;lastCap=a+b;$('#cap b').textContent=a;$('#cap span').textContent=b};
+function draw(p,t){
+ const hide3=flat||p>.17;
+ $('#gl').style.opacity=flat?0:1-cl((p-.12)/.04);
+ $('#phone').style.opacity=flat?1:cl((p-.12)/.04);
+ $('#hint').style.opacity=p<.02?1:0;
+ if(!hide3){
+  const e=ez(cl(p/.12)),a=1-e,asp=Math.min(1,cam.aspect);
+  phone3.rotation.set(-1.35*a-my*.15*e,1.1*a+mx*.3*e,.5*a);
+  phone3.position.set(0,-1*a+Math.sin(t)*.05*e,-1.5*a);
+  shapes.forEach(s=>{s.rotation.x+=.012;s.rotation.y+=.015;s.position.set(s.userData.x*asp*1.1,s.userData.y+Math.sin(t*s.userData.sp)*.2+p*3,-.5)});
+  R.render(scene,cam);
+ }
+ /* screen */
+ const on=cl((p-.15)/.03);
+ $('#off').style.opacity=1-on;$('#sb').style.opacity=on;$('#notch').style.opacity=1;
+ $('#bat').textContent='🔋 '+Math.round(100-p*55)+'%';
+ $('#nf').classList.toggle('on',p>.18);
+ const sw=cl((p-.23)/.05);
+ $('#lock').style.transform=`translateY(${-sw*100}%)`;$('#lock').style.visibility=sw>=1?'hidden':'visible';
+ $('#home').style.opacity=cl((p-.22)/.04);
+ /* apps */
+ let ai=-1,k=0,t2=0;
+ if(p>=S0){ai=Math.min(4,Math.floor((p-S0)/SG));t2=((p-S0)-ai*SG)/SG;
+  const op=ez(cl(t2/.18)),cls=ai<4?ez(cl((t2-.84)/.16)):0;k=op*(1-cls)}
+ $('#home').style.transform=`scale(${1-.06*k})`;
+ panels.forEach((el,j)=>{
+  if(j===ai&&k>0.001){
+   const o=org[j]||[0,0];
+   el.style.visibility='visible';el.style.transformOrigin=`${o[0]}px ${o[1]}px`;
+   el.style.transform=`scale(${.12+.88*k})`;el.style.opacity=Math.min(1,k*2.5);el.style.borderRadius=(1-k)*40+'%';
+   const its=el.querySelectorAll('.it'),r=cl((t2-.14)/.62),c=Math.ceil(r*its.length);
+   its.forEach((x,n)=>x.classList.toggle('on',n<c));
+  }else el.style.visibility='hidden';
+ });
+ /* caption */
+ if(p<.12)cap('Halo! 👋','Scroll pelan-pelan untuk membangunkan HP-ku');
+ else if(p<.22)cap('Layar nyala ✨','Ada notifikasi masuk nih…');
+ else if(p<S0)cap('Geser ke atas ⬆️','Masuk ke home screen, lalu pilih app-nya');
+ else if(k<.3&&ai>=0)cap('Home screen 🏠','Tap ikon atau terus scroll untuk membuka app');
+ else cap(`${ai+1}/5 · ${APPS[ai].n}`,APPS[ai].cap);
+ /* css tilt */
+ $('#phone').style.setProperty('--ry',(mx*7+Math.sin(p*25)*3).toFixed(2)+'deg');
+ $('#phone').style.setProperty('--rx',(-my*5).toFixed(2)+'deg');
+}
+resize();
+(function f(t){cur+=(tg-cur)*.1;mx+=(tx-mx)*.08;my+=(ty-my)*.08;draw(cur,t/1000);requestAnimationFrame(f)})(0);
+</script>
+</body></html>
