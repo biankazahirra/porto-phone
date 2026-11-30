@@ -43,7 +43,7 @@ A CV site where scrolling drives a realistic 3D phone that wakes, unlocks, and o
 
 **C. Astro/static with a 3D island.** Best SEO and load time, but loses the "use the phone" story.
 
-**Picked: B.** Most of the work is the five app screens, not the scene. One phone, one camera, and a handful of materials fit drei well. GSAP ScrollTrigger and Lenis stay outside the render loop.
+**Picked: A, vanilla TypeScript + Three.js.** The approved reference prototypes are already vanilla Three.js with plain DOM, and the only state is scroll progress plus one active app. Vanilla keeps the bundle minimal, avoids a framework layer between the scroll timeline and the DOM screen, and matches the reference most closely. GSAP ScrollTrigger and Lenis stay outside the render loop.
 
 ## Decisions
 

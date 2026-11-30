@@ -4,9 +4,11 @@
 
 **Goal:** Working project skeleton, design tokens, English content outline, and recorded decisions for the scrollytelling phone portfolio.
 
-**Architecture:** Vite + React 19 + TypeScript. React Three Fiber and drei are installed now but the scene arrives in Phase 1. Content lives in one typed module. Styles use CSS custom properties copied from the approved prototype palette.
+**Architecture:** Vite + vanilla TypeScript. Three.js, GSAP, and Lenis are installed; the scene arrives in Phase 1. Content lives in one typed module. Styles use CSS custom properties copied from the approved prototype palette.
 
-**Tech Stack:** Vite 8, React 19.3, TypeScript, three 0.187, @react-three/fiber 9.8, @react-three/drei 10.7, gsap 3.15, lenis 1.3, vitest 5.
+**Tech Stack:** Vite 8, TypeScript 7, three 0.187, gsap 3.15, lenis 1.3, vitest 5.
+
+> Executed with vanilla TypeScript instead of React, per the supplementary decisions and `docs/DECISIONS.md` row 1.
 
 **Spec:** `docs/superpowers/specs/2026-11-30-porto-phone-design.md`
 

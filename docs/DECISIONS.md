@@ -2,7 +2,7 @@
 
 | # | Date | Decision | Reason |
 | --- | --- | --- | --- |
-| 1 | 2026-11-30 | Stack: Vite + React + React Three Fiber + drei, GSAP ScrollTrigger, Lenis | Five app screens are the bulk of the work; drei covers environment, contact shadows, and GLTF loading |
+| 1 | 2026-11-30 | Stack: Vite + vanilla TypeScript + Three.js, GSAP ScrollTrigger, Lenis | Approved reference is vanilla; only state is scroll progress plus one active app; smallest bundle |
 | 2 | 2026-11-30 | Phone loaded from `.glb` via `GLTFLoader`; custom generic model extracted from the approved reference prototype (`public/models/phone.glb`, 168 KB), replaceable by a licensed CC0/CC-BY model under 2 MB | User decision; no brand shapes or logos |
 | 3 | 2026-11-30 | Screen rendered with CSS3DRenderer plus a glass mesh | Crisp DOM text, real links and focus handling |
 | 4 | 2026-11-30 | Keep the playful pastel palette from `PROTOTYPE.html` | User decision; realism comes from materials and lighting |
