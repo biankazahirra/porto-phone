@@ -8,6 +8,7 @@ import "./styles/global.css";
 
 const stageEl = document.querySelector<HTMLElement>("#stage")!;
 const canvas = document.querySelector<HTMLCanvasElement>("#gl")!;
+const loading = document.querySelector<HTMLElement>("#loading")!;
 const nogl = document.querySelector<HTMLElement>("#nogl")!;
 const pb = document.querySelector<HTMLElement>("#pb")!;
 const hint = document.querySelector<HTMLElement>("#hint")!;
@@ -15,6 +16,7 @@ const capSmall = document.querySelector<HTMLElement>("#cap small")!;
 const capTitle = document.querySelector<HTMLElement>("#cap b")!;
 const capSub = document.querySelector<HTMLElement>("#cap span")!;
 const rd = document.querySelector<HTMLElement>("#rd")!;
+const cv = document.querySelector<HTMLElement>("#cv")!;
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -39,7 +41,35 @@ function labelFor(layer: Layer) {
   return { tag: line.title, sub: line.detail };
 }
 
+// Semantic CV for accessibility and SEO
+cv.innerHTML = CHAPTERS.map((ch) => {
+  const items = ch.items
+    .map((item) => {
+      switch (item.kind) {
+        case "profile":
+          return `<p><strong>${item.name}</strong> — ${item.role}</p>`;
+        case "text":
+          return `<p>${item.text}</p>`;
+        case "chips":
+          return `<p>${item.chips.join(" · ")}</p>`;
+        case "project":
+          return `<article><h3>${item.title}</h3><p>${item.description}</p><p>${item.stack.join(", ")}</p></article>`;
+        case "timeline":
+          return `<article><p><small>${item.period}</small></p><h3>${item.title}</h3><p>${item.description}</p></article>`;
+        case "skill":
+          return `<p>${item.name}: ${item.level}</p>`;
+        case "action":
+          return `<p><a href="${item.href}">${item.label}</a></p>`;
+        case "call":
+          return `<p>${item.title}: ${item.from}</p>`;
+      }
+    })
+    .join("");
+  return `<section><h2>${ch.title}</h2><p>${ch.caption}</p>${items}</section>`;
+}).join("");
+
 if (!hasWebGL()) {
+  loading.hidden = true;
   nogl.hidden = false;
 } else {
   const stage = createStage(canvas);
@@ -218,6 +248,7 @@ if (!hasWebGL()) {
 
   if (reducedMotion) {
     apply(0.3, 0);
+    loading.hidden = true;
   } else {
     addEventListener("scroll", () => {
       target = clamp01(scrollY / maxScroll());
@@ -225,6 +256,23 @@ if (!hasWebGL()) {
     addEventListener("pointermove", (event) => {
       pointerX = (event.clientX / innerWidth) * 2 - 1;
       pointerY = (event.clientY / innerHeight) * 2 - 1;
+    });
+
+    addEventListener("keydown", (event) => {
+      const S0 = 0.26;
+      const SG = 0.12;
+      const max = maxScroll();
+      if (event.key === "ArrowDown" || event.key === "PageDown") {
+        const next = Math.min(5, Math.floor((current - S0) / SG) + 1);
+        const targetP = next < 0 ? 0 : S0 + next * SG;
+        scrollTo({ top: targetP * max, behavior: "smooth" });
+        event.preventDefault();
+      } else if (event.key === "ArrowUp" || event.key === "PageUp") {
+        const prev = Math.max(0, Math.floor((current - S0) / SG) - 1);
+        const targetP = current < S0 ? 0 : S0 + prev * SG;
+        scrollTo({ top: targetP * max, behavior: "smooth" });
+        event.preventDefault();
+      }
     });
 
     function frame(time: number) {
@@ -235,6 +283,7 @@ if (!hasWebGL()) {
       requestAnimationFrame(frame);
     }
 
+    loading.hidden = true;
     requestAnimationFrame(frame);
   }
 }

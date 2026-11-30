@@ -333,6 +333,53 @@ body {
   left: 1.32em;
 }
 
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 10;
+  background: var(--teal);
+  color: #071018;
+  padding: 0.5em 1em;
+  font-weight: 700;
+}
+
+.skip:focus {
+  left: 0;
+}
+
+#loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 700 14px var(--font-mono);
+  letter-spacing: 0.08em;
+  z-index: 8;
+}
+
+#loading[hidden] {
+  display: none;
+}
+
+#cv {
+  position: relative;
+  z-index: 1;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+  line-height: 1.6;
+}
+
+#cv h2 {
+  margin-top: 2rem;
+  color: var(--teal);
+}
+
+#cv section {
+  margin-bottom: 2rem;
+}
+
 #space {
   height: 950vh;
 }
