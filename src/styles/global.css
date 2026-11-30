@@ -61,6 +61,93 @@ body {
   display: none;
 }
 
+#pb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: var(--teal);
+  z-index: 7;
+  box-shadow: 0 0 10px var(--teal);
+}
+
+#hint {
+  position: absolute;
+  left: 50%;
+  bottom: 3vh;
+  transform: translateX(-50%);
+  font: 500 12px var(--font-mono);
+  letter-spacing: 0.08em;
+  opacity: 0.6;
+  z-index: 5;
+}
+
+#cap {
+  position: absolute;
+  z-index: 5;
+  left: 4vw;
+  top: calc(5vh + env(safe-area-inset-top, 0px));
+  width: 28vw;
+}
+
+#cap small {
+  display: block;
+  font: 700 12px var(--font-mono);
+  color: var(--teal);
+  letter-spacing: 0.08em;
+}
+
+#cap b {
+  display: block;
+  margin-top: 0.3em;
+  font-size: clamp(26px, 2.8vw, 44px);
+  line-height: 1.05;
+}
+
+#cap span {
+  display: block;
+  margin-top: 0.5em;
+  opacity: 0.7;
+  font-size: clamp(14px, 1.2vw, 18px);
+}
+
+.lb {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  text-align: right;
+  padding-right: 1em;
+  font: 700 11px var(--font-mono);
+  color: var(--c, var(--teal));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lb small {
+  display: block;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
 #space {
   height: 950vh;
+}
+
+@media (max-width: 899px) {
+  #cap {
+    left: 0;
+    right: 0;
+    width: auto;
+    top: calc(2.5vh + env(safe-area-inset-top, 0px));
+    padding: 0 84px 0 16px;
+  }
+  #cap b {
+    font-size: 22px;
+  }
+  #cap span {
+    display: none;
+  }
 }

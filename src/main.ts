@@ -1,11 +1,19 @@
 import * as THREE from "three";
-import { buildLayers } from "./scene/layers";
+import { CHAPTERS } from "./content/cv";
+import { specLine } from "./content/labels";
+import { buildLayers, type Layer } from "./scene/layers";
 import { createStage } from "./scene/stage";
-import { clamp01, teardownPose } from "./scene/teardown";
+import { clamp01, ease, teardownPose } from "./scene/teardown";
 import "./styles/global.css";
 
+const stageEl = document.querySelector<HTMLElement>("#stage")!;
 const canvas = document.querySelector<HTMLCanvasElement>("#gl")!;
 const nogl = document.querySelector<HTMLElement>("#nogl")!;
+const pb = document.querySelector<HTMLElement>("#pb")!;
+const hint = document.querySelector<HTMLElement>("#hint")!;
+const capSmall = document.querySelector<HTMLElement>("#cap small")!;
+const capTitle = document.querySelector<HTMLElement>("#cap b")!;
+const capSub = document.querySelector<HTMLElement>("#cap span")!;
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -17,17 +25,53 @@ function hasWebGL() {
   }
 }
 
+const DECOR: Record<string, { tag: string; sub: string }> = {
+  back: { tag: "BACK COVER", sub: "decor" },
+  camera: { tag: "CAMERA", sub: "decor - no CV match" },
+  glass: { tag: "FRONT GLASS", sub: "decor" },
+};
+
+function labelFor(layer: Layer) {
+  if (layer.app < 0) return DECOR[layer.id] ?? { tag: layer.id.toUpperCase(), sub: "decor" };
+  const chapter = CHAPTERS[layer.app];
+  const line = specLine(chapter.id);
+  return { tag: line.title, sub: line.detail };
+}
+
 if (!hasWebGL()) {
   nogl.hidden = false;
 } else {
   const stage = createStage(canvas);
   const group = new THREE.Group();
-  const layers = buildLayers();
+  const baseLayers = buildLayers();
+
+  const V = new THREE.Vector3();
+  const layers = baseLayers.map((layer) => {
+    const { tag, sub } = labelFor(layer);
+    const el = document.createElement("div");
+    el.className = "lb";
+    el.style.setProperty("--c", layer.accent);
+    el.innerHTML = `${tag}<small>${sub}</small>`;
+    stageEl.appendChild(el);
+
+    const ms: { m: THREE.Material; b: number }[] = [];
+    layer.group.traverse((object) => {
+      if (object instanceof THREE.Mesh || object instanceof THREE.LineSegments) {
+        const material = object.material as THREE.Material;
+        if (material) ms.push({ m: material, b: object instanceof THREE.LineSegments ? 0.85 : 1 });
+      }
+    });
+
+    return { ...layer, el, ms };
+  });
+
   for (const layer of layers) group.add(layer.group);
   stage.scene.add(group);
 
-  const maxScroll = () =>
-    Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  const first = layers[0];
+  const last = layers[layers.length - 1];
+
+  const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
 
   let target = 0;
   let current = 0;
@@ -35,20 +79,80 @@ if (!hasWebGL()) {
   let pointerY = 0;
   let mx = 0;
   let my = 0;
+  let lastCap = "";
 
   const mobile = () => innerWidth / innerHeight < 0.9;
 
-  function apply(p: number, time: number) {
-    const span = mobile() ? 0.5 : 1;
-    const pose = teardownPose(p, mx, my, time, mobile());
+  function cap(a: string, b: string, c: string) {
+    if (a + b === lastCap) return;
+    lastCap = a + b;
+    capSmall.textContent = a;
+    capTitle.textContent = b;
+    capSub.textContent = c;
+  }
 
+  function apply(p: number, time: number) {
+    const mob = mobile();
+    const x = ease(clamp01((p - 0.1) / 0.16));
+    const SF = mob ? 0.5 : 1;
+
+    const pose = teardownPose(p, mx, my, time, mob);
     group.rotation.set(...pose.rotation);
     group.position.set(...pose.position);
     group.scale.setScalar(pose.scale);
 
+    let ai = -1;
+    let k = 0;
+    let t2 = 0;
+    const S0 = 0.26;
+    const SG = 0.12;
+    if (p >= S0) {
+      ai = Math.min(5, Math.floor((p - S0) / SG));
+      t2 = (p - S0 - ai * SG) / SG;
+      k = ease(clamp01(t2 / 0.15)) * (1 - (ai < 5 ? ease(clamp01((t2 - 0.88) / 0.12)) : 0));
+    }
+
+    const dim = ease(clamp01((p - 0.26) / 0.03)) * 0.8;
+
     for (const layer of layers) {
-      layer.group.position.z =
-        layer.stackedZ + (layer.explodedZ * span - layer.stackedZ) * pose.explode;
+      const f = layer.app === ai ? k : 0;
+      const base =
+        layer === last ? 1 - 0.88 * x : layer === first ? 1 - 0.4 * x : 0.92;
+      const o = base * (1 - dim * (1 - f) * (layer.app < 0 ? 1.1 : 1));
+
+      layer.group.position.z = layer.stackedZ + (layer.explodedZ * SF - layer.stackedZ) * x + f * 0.45;
+      layer.group.scale.setScalar(1 + 0.04 * f);
+
+      for (const s of layer.ms) {
+        s.m.opacity = clamp01(s.b * o);
+        if (s.m instanceof THREE.MeshStandardMaterial && s.b === 1) {
+          const material = s.m;
+          material.userData.e = material.userData.e ?? material.emissiveIntensity;
+          material.emissiveIntensity = material.userData.e + 0.7 * f;
+        }
+      }
+
+      V.set(layer.labelX - layer.group.position.x, layer.labelY - layer.group.position.y, 0)
+        .applyMatrix4(layer.group.matrixWorld)
+        .project(stage.camera);
+      layer.el.style.transform = `translate(${(V.x * 0.5 + 0.5) * innerWidth}px, ${(-V.y * 0.5 + 0.5) * innerHeight}px) translate(-100%, -50%)`;
+      const labelOpacity = mob
+        ? f
+        : (layer.app < 0 ? 0.5 : 1) * x * (1 - dim * 0.7 * (1 - f));
+      layer.el.style.opacity = String(clamp01(labelOpacity));
+    }
+
+    group.updateMatrixWorld(true);
+
+    pb.style.width = `${p * 100}%`;
+    hint.style.opacity = p < 0.02 ? "1" : "0";
+
+    if (p < 0.1) cap("INTRO", "Hello.", "Scroll to open me up.");
+    else if (p < S0) cap("TEARDOWN", "Let's look inside.", "Every component is a chapter of my CV.");
+    else {
+      const chapter = CHAPTERS[ai];
+      const line = specLine(chapter.id);
+      cap(`${String(ai + 1).padStart(2, "0")} / ${line.title}`, chapter.title, chapter.caption);
     }
 
     stage.renderer.render(stage.scene, stage.camera);

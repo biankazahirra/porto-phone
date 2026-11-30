@@ -1,10 +1,14 @@
 import * as THREE from "three";
 
 export type Layer = {
+  id: string;
   group: THREE.Group;
   stackedZ: number;
   explodedZ: number;
   accent: string;
+  labelX: number;
+  labelY: number;
+  app: number;
 };
 
 const PLATE = 0x10151f;
@@ -120,12 +124,21 @@ function displayTexture() {
 
 export function buildLayers(): Layer[] {
   const layers: Layer[] = [];
-  const add = (group: THREE.Group, stackedZ: number, explodedZ: number, accent: string) => {
+  const add = (
+    id: string,
+    group: THREE.Group,
+    stackedZ: number,
+    explodedZ: number,
+    accent: string,
+    labelX: number,
+    labelY: number,
+    app: number,
+  ) => {
     group.position.z = stackedZ;
-    layers.push({ group, stackedZ, explodedZ, accent });
+    layers.push({ id, group, stackedZ, explodedZ, accent, labelX, labelY, app });
   };
 
-  add(plate(roundedShape(1.4, 2.9, 0.24), 0.03, "#64748b", 0.08), -0.07, -2.9, "#64748b");
+  add("back", plate(roundedShape(1.4, 2.9, 0.24), 0.03, "#64748b", 0.08), -0.07, -2.9, "#64748b", -0.7, 1.3, -1);
 
   const cameraModule = plate(roundedShape(0.66, 0.66, 0.14), 0.04, "#94a3b8", 0.1);
   cameraModule.position.set(0.38, 1.05, 0);
@@ -134,19 +147,11 @@ export function buildLayers(): Layer[] {
     [0.16, 0.14],
     [0, -0.17],
   ]) {
-    addBox(
-      cameraModule,
-      [0.22, 0.22, 0.06],
-      "#94a3b8",
-      x,
-      y,
-      -0.04,
-      0.3,
-    );
+    addBox(cameraModule, [0.22, 0.22, 0.06], "#94a3b8", x, y, -0.04, 0.3);
   }
-  add(cameraModule, -0.12, -2.3, "#94a3b8");
+  add("camera", cameraModule, -0.12, -2.3, "#94a3b8", 0.05, 1.05, -1);
 
-  add(plate(roundedShape(1.1, 1.7, 0.1), 0.12, "#fbbf24", 0.3), -0.03, -1.7, "#fbbf24");
+  add("battery", plate(roundedShape(1.1, 1.7, 0.1), 0.12, "#fbbf24", 0.3), -0.03, -1.7, "#fbbf24", -0.55, 0.8, 2);
 
   const storage = plate(roundedShape(1.0, 0.9, 0.08), 0.05, "#a3e635", 0.25);
   for (const [x, y] of [
@@ -157,7 +162,7 @@ export function buildLayers(): Layer[] {
   ]) {
     addBox(storage, [0.4, 0.3, 0.04], "#a3e635", x, y, 0.045, 0.5);
   }
-  add(storage, -0.01, -1.1, "#a3e635");
+  add("storage", storage, -0.01, -1.1, "#a3e635", -0.5, 0.4, 3);
 
   const soc = plate(roundedShape(1.25, 2.6, 0.15), 0.03, "#60a5fa", 0.12);
   addBox(soc, [0.5, 0.5, 0.07], "#60a5fa", 0, 0.55, 0.05, 0.9);
@@ -169,11 +174,11 @@ export function buildLayers(): Layer[] {
   ]) {
     addBox(soc, [0.28, 0.2, 0.05], "#60a5fa", x, y, 0.04, 0.35);
   }
-  add(soc, 0, -0.45, "#60a5fa");
+  add("soc", soc, 0, -0.45, "#60a5fa", -0.62, 0, 1);
 
   const antennaShape = roundedShape(1.36, 2.86, 0.22);
   antennaShape.holes.push(roundedShape(1.28, 2.78, 0.19));
-  add(plate(antennaShape, 0.03, "#fb7185", 0.7), 0.02, 0.15, "#fb7185");
+  add("antenna", plate(antennaShape, 0.03, "#fb7185", 0.7), 0.02, 0.15, "#fb7185", -0.68, -0.45, 5);
 
   const display = plate(roundedShape(1.3, 2.8, 0.2), 0.03, "#a78bfa", 0.1);
   const screen = display.children[0] as THREE.Mesh;
@@ -181,14 +186,14 @@ export function buildLayers(): Layer[] {
     map: displayTexture(),
     transparent: true,
   });
-  add(display, 0.055, 0.7, "#a78bfa");
+  add("display", display, 0.055, 0.7, "#a78bfa", -0.65, -0.7, 4);
 
   const sim = plate(roundedShape(0.5, 0.7, 0.06), 0.03, "#5eead4", 0.5);
   sim.position.set(-0.38, -0.95, 0);
   addBox(sim, [0.3, 0.3, 0.02], "#fde68a", 0, -0.05, 0.025, 0.7);
-  add(sim, 0.065, 1.25, "#5eead4");
+  add("sim", sim, 0.065, 1.25, "#5eead4", -0.63, -0.95, 0);
 
-  add(plate(roundedShape(1.4, 2.9, 0.24), 0.02, "#94a3b8", 0.05), 0.08, 2.0, "#94a3b8");
+  add("glass", plate(roundedShape(1.4, 2.9, 0.24), 0.02, "#94a3b8", 0.05), 0.08, 2.0, "#94a3b8", -0.7, -1.25, -1);
 
   return layers;
 }
