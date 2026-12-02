@@ -208,6 +208,7 @@ if (!webglAvailable) {
   stageEl.appendChild(leaderSvg);
 
   const layers = baseLayers.map((layer) => {
+    const labelEnabled = layer.id !== "back" && layer.id !== "camera";
     const text = labelFor(layer);
     const el = document.createElement(layer.app < 0 ? "div" : "button");
     el.className = "lb";
@@ -225,7 +226,7 @@ if (!webglAvailable) {
         el.addEventListener("click", () => jumpToChapter(layer.app));
       }
     }
-    stageEl.appendChild(el);
+    if (labelEnabled) stageEl.appendChild(el);
 
     const ms: { m: THREE.Material; b: number }[] = [];
     layer.group.traverse((object) => {
@@ -241,8 +242,8 @@ if (!webglAvailable) {
     line.setAttribute("stroke-width", "1");
     dot.setAttribute("r", "2.2");
     dot.setAttribute("fill", layer.accent);
-    leaderSvg.append(line, dot);
-    return { ...layer, el, line, dot, ms, focus: 0 };
+    if (labelEnabled) leaderSvg.append(line, dot);
+    return { ...layer, el, line, dot, labelEnabled, ms, focus: 0 };
   });
 
   for (const layer of layers) group.add(layer.group);
@@ -326,7 +327,7 @@ if (!webglAvailable) {
     const height = canvas.clientHeight;
 
     if (width > 1 && height > 1) {
-      const projected = layers.map((layer) => {
+      const projected = layers.filter((layer) => layer.labelEnabled).map((layer) => {
         V.set(layer.labelX - layer.group.position.x, layer.labelY - layer.group.position.y, 0)
           .applyMatrix4(layer.group.matrixWorld)
           .project(stage.camera);
