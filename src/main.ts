@@ -256,6 +256,10 @@ if (!webglAvailable) {
 
     stageEl.style.setProperty("--c", next < 0 ? "var(--teal)" : CHAPTERS[next].accent);
 
+    for (const layer of layers) {
+      layer.el.classList.toggle("active", next >= 0 && layer.app === next);
+    }
+
     if (next < 0) {
       cap("PORTFOLIO", "Bianka’s Portfolio", "Scroll to take the device apart.");
     } else {
@@ -313,17 +317,25 @@ if (!webglAvailable) {
           .project(stage.camera);
         const labelX = (V.x * 0.5 + 0.5) * width;
         const labelY = (-V.y * 0.5 + 0.5) * height;
+        const isActive = layer.el.classList.contains("active");
 
-        if (mobile) {
+        if (mobile && isActive) {
           layer.el.style.textAlign = "left";
-          layer.el.style.transform = `translate(12px, ${Math.round(height - 26)}px) translateY(-100%)`;
+          layer.el.style.transform = `translate(12px, ${Math.round(height - 12)}px) translateY(-100%)`;
+        } else if (mobile) {
+          const labelWidth = layer.el.offsetWidth;
+          const labelHeight = layer.el.offsetHeight;
+          const x = Math.max(labelWidth + 8, Math.min(width - 8, labelX));
+          const y = Math.max(labelHeight / 2 + 8, Math.min(height - labelHeight / 2 - 8, labelY));
+          layer.el.style.textAlign = "right";
+          layer.el.style.transform = `translate(${x}px, ${y}px) translate(-100%, -50%)`;
         } else {
           layer.el.style.textAlign = "right";
           layer.el.style.transform = `translate(${labelX}px, ${labelY}px) translate(-100%, -50%)`;
         }
 
         const opacity = mobile
-          ? focus
+          ? (layer.app < 0 ? 0.14 : 0.16 + 0.69 * focus) * explode
           : (layer.app < 0 ? 0.5 : 1) * explode * (1 - dim * 0.7 * (1 - focus));
         layer.el.style.opacity = String(clamp01(opacity));
 

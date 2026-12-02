@@ -22,6 +22,6 @@ describe("teardownPose", () => {
   it("shrinks and lifts the device on mobile", () => {
     const mobile = teardownPose(0.3, 0, 0, 0, true);
     expect(mobile.scale).toBeCloseTo(0.65, 3);
-    expect(mobile.position[1]).toBeGreaterThan(0.5);
+    expect(mobile.position[1]).toBeGreaterThan(0.2);
   });
 });

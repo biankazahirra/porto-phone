@@ -32,7 +32,7 @@ export function createStage(canvas: HTMLCanvasElement): Stage {
     const height = Math.max(1, Math.round(canvas.clientHeight));
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
-    camera.position.z = height < 500 ? 7.2 : 8.5;
+    camera.position.z = height < 500 ? 5.6 : 8.5;
     camera.updateProjectionMatrix();
   };
 

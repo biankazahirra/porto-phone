@@ -29,7 +29,7 @@ export function teardownPose(
     ],
     position: [
       0,
-      -0.8 * (1 - intro) + (mobile ? 0.95 * explode : 0) + Math.sin(t) * 0.03,
+      -0.8 * (1 - intro) + (mobile ? 0.3 * explode : 0) + Math.sin(t) * 0.03,
       -1.5 * (1 - intro),
     ],
     explode,
