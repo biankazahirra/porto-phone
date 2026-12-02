@@ -7,8 +7,10 @@ const items = (id: (typeof CHAPTERS)[number]["id"]) =>
 
 describe("specLine", () => {
   it("derives the skill count from the data", () => {
-    const skills = items("skills").filter((i) => i.kind === "skill");
-    expect(specLine("skills").title).toBe(`SoC · ${skills.length} CORES`);
+    const skillCount = items("skills")
+      .filter((item) => item.kind === "skillGroup")
+      .reduce((count, group) => count + group.skills.length, 0);
+    expect(specLine("skills").title).toBe(`SoC · ${skillCount} CORES`);
   });
 
   it("derives the project count from the data", () => {
@@ -16,10 +18,10 @@ describe("specLine", () => {
     expect(specLine("projects").title).toBe(`DISPLAY · ${projects.length} PROJECTS`);
   });
 
-  it("counts roles and internships for the battery", () => {
+  it("counts experience cycles for the battery", () => {
     expect(specLine("experience")).toEqual({
-      title: "BATTERY · 2 CYCLES",
-      detail: "1 role + 1 internship",
+      title: "BATTERY · 4 CYCLES",
+      detail: "PT Krakatau Sarana Properti · Himakom",
     });
   });
 
@@ -27,8 +29,8 @@ describe("specLine", () => {
     expect(specLine("profile").detail).toBe(`${CV_META.name} · ${CV_META.location}`);
   });
 
-  it("derives the certificate count for storage", () => {
-    expect(specLine("education").detail).toBe(`GPA ${CV_META.gpa} · 3 certificates`);
+  it("derives study details for storage", () => {
+    expect(specLine("education").detail).toBe("93 credits completed · GPA 3.51/4.00");
   });
 
   it("returns a non-empty line for every chapter", () => {

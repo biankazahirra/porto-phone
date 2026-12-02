@@ -5,22 +5,23 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Interactive portfolio: scroll to take the device apart, one component per chapter." />
-    <meta property="og:title" content="Teardown Portfolio" />
+    <meta property="og:title" content="Bianka's Portfolio" />
     <meta property="og:description" content="Interactive portfolio: scroll to take the device apart, one component per chapter." />
     <meta property="og:type" content="website" />
-    <title>Teardown Portfolio</title>
+    <title>Bianka's Portfolio</title>
   </head>
   <body>
     <a class="skip" href="#cv">Skip to CV</a>
     <div id="stage">
       <canvas id="gl"></canvas>
       <div id="loading">Loading...</div>
-      <div id="nogl" hidden>3D unavailable on this device. The CV is below.</div>
+      <div id="nogl" hidden>3D is unavailable. The CV is ready below.</div>
       <div id="pb"></div>
       <div id="hint">scroll</div>
+      <button id="skip">Skip to Contact</button>
       <div id="cap"><small></small><b></b><span></span></div>
+      <div id="rd"></div>
     </div>
-    <div id="rd"></div>
     <div id="space"></div>
     <main id="cv"></main>
     <script type="module" src="/src/main.ts"></script>

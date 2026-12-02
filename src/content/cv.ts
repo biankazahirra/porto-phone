@@ -10,6 +10,7 @@ export type CvItem =
   | { kind: "profile"; avatar: string; name: string; role: string }
   | { kind: "text"; text: string }
   | { kind: "chips"; chips: string[] }
+  | { kind: "skillGroup"; category: string; skills: string[] }
   | {
       kind: "project";
       title: string;
@@ -18,7 +19,6 @@ export type CvItem =
       href?: string;
     }
   | { kind: "timeline"; period: string; title: string; description: string }
-  | { kind: "skill"; name: string; level: string }
   | { kind: "action"; label: string; href: string; primary?: boolean }
   | { kind: "call"; title: string; from: string };
 
@@ -33,12 +33,17 @@ export type Chapter = {
 };
 
 export const CV_META = {
-  name: "Your Name",
-  role: "IT Enthusiast · Full-Stack Developer",
-  location: "Indonesia",
-  email: "hello@email.com",
-  gpa: "3.7",
+  name: "Bianka Zahirra Putri",
+  role: "IT & Management System Operations Support",
+  location: "Cilegon, Banten, Indonesia",
+  email: "biankaazahirra@gmail.com",
+  phone: "+62 895-1679-8196",
+  github: "https://github.com/biankazahirra",
+  personalPage: "https://biankazahirra.vercel.app/",
 };
+
+const whatsappHref = `https://wa.me/${CV_META.phone.replace(/\D/g, "")}`;
+const phoneHref = `tel:${CV_META.phone.replace(/[^\d+]/g, "")}`;
 
 export const CHAPTERS: Chapter[] = [
   {
@@ -49,12 +54,20 @@ export const CHAPTERS: Chapter[] = [
     caption: "A SIM is your identity on the network. This is mine.",
     why: "// why a SIM? it says who is on the network",
     items: [
-      { kind: "profile", avatar: "YN", name: "Your Name", role: "IT Enthusiast · Full-Stack Developer" },
+      {
+        kind: "profile",
+        avatar: "BP",
+        name: CV_META.name,
+        role: CV_META.role,
+      },
       {
         kind: "text",
-        text: "I build digital products that are clean, fast, and enjoyable to use. Replace this text with your own introduction.",
+        text: "IT and administrative operations support professional experienced in procurement documentation, vendor coordination, document control, KPI reporting, and internal process support. I also develop and maintain an internal Laravel and MySQL application for Purchase Requisition, budget planning, and handover workflows.",
       },
-      { kind: "chips", chips: ["Based in Indonesia", "Open to work", "Coffee-driven"] },
+      {
+        kind: "chips",
+        chips: ["Cilegon, Banten", "Operations Support", "Laravel · MySQL", "English B1"],
+      },
     ],
   },
   {
@@ -62,17 +75,74 @@ export const CHAPTERS: Chapter[] = [
     title: "Skills",
     component: "SoC",
     accent: "#60a5fa",
-    caption: "The chip decides what a device can do. These are my cores.",
+    caption: "The chip decides what a device can do. These are the tools and capabilities I use.",
     why: "// why a chip? it defines what the device can do",
     items: [
-      { kind: "skill", name: "JavaScript / TypeScript", level: "Advanced" },
-      { kind: "skill", name: "React and Vue", level: "Advanced" },
-      { kind: "skill", name: "Node.js", level: "Intermediate" },
-      { kind: "skill", name: "Python", level: "Intermediate" },
-      { kind: "skill", name: "SQL and Databases", level: "Intermediate" },
-      { kind: "skill", name: "Git and Docker", level: "Basic+" },
-      { kind: "skill", name: "Testing (Jest)", level: "Basic+" },
-      { kind: "skill", name: "UI/UX (Figma)", level: "Basic+" },
+      {
+        kind: "skillGroup",
+        category: "Administrative & Operations",
+        skills: [
+          "Procurement documentation",
+          "Invoice administration",
+          "Vendor coordination",
+          "PO and contract records",
+          "Document control",
+          "Data entry",
+          "KPI reporting",
+          "Document archiving",
+        ],
+      },
+      {
+        kind: "skillGroup",
+        category: "Data & Database",
+        skills: [
+          "Microsoft Excel",
+          "Microsoft Access",
+          "MySQL",
+          "SQL fundamentals",
+          "Database tables and relationships",
+          "Queries",
+          "Forms and reports",
+        ],
+      },
+      {
+        kind: "skillGroup",
+        category: "Systems & Web Technologies",
+        skills: ["Laravel", "PHP", "HTML", "CSS", "JavaScript", "XAMPP", "phpMyAdmin"],
+      },
+      {
+        kind: "skillGroup",
+        category: "Productivity & AI Tools",
+        skills: [
+          "Microsoft Word",
+          "Google Docs",
+          "Google Sheets",
+          "Google Drive",
+          "E-Office systems",
+          "ChatGPT",
+          "Claude",
+          "DeepSeek",
+          "OpenCode",
+          "AI agent workflows",
+        ],
+      },
+      {
+        kind: "skillGroup",
+        category: "Professional Strengths",
+        skills: [
+          "Problem solving",
+          "Self-learning",
+          "Adaptability",
+          "Communication",
+          "Attention to detail",
+          "Willingness to learn",
+        ],
+      },
+      {
+        kind: "skillGroup",
+        category: "Languages",
+        skills: ["Indonesian · Native", "English · Intermediate (B1)", "Previous TOEFL score · 513"],
+      },
     ],
   },
   {
@@ -80,20 +150,36 @@ export const CHAPTERS: Chapter[] = [
     title: "Experience",
     component: "Battery",
     accent: "#fbbf24",
-    caption: "Every role is a charge cycle. Runtime is experience.",
+    caption: "Each role is a charge cycle. Runtime is experience.",
     why: "// why a battery? each role is one charge cycle",
     items: [
       {
         kind: "timeline",
-        period: "2024 – present",
-        title: "Junior Developer · Company A",
-        description: "Building web features and improving app performance.",
+        period: "May 2025 – Present · Cilegon, Banten",
+        title: "IT & Management System Operational Support · PT Krakatau Sarana Properti",
+        description:
+          "Prepare 15–20 LHSTP and vendor invoice documents monthly. Coordinate vendors and internal PICs, maintain PO and contract records, hand over invoice documents to Accounting, and consolidate KPI reports for ITMS and 21 other divisions using Excel.",
       },
       {
         kind: "timeline",
-        period: "2023",
-        title: "IT Support Intern · Company B",
-        description: "Managed the network and supported internal users.",
+        period: "October 2024",
+        title: "Event Secretary · Computer Science Showdown 2024 · Himakom",
+        description:
+          "Prepared proposals, meeting minutes, and accountability reports, and organized event documents for more than 50 committee members in Google Drive.",
+      },
+      {
+        kind: "timeline",
+        period: "March 2024 – December 2024",
+        title: "Secretariat Bureau Member · Himakom, Universitas Lampung",
+        description:
+          "Managed and archived more than 100 organization documents, supported inventory and asset administration, and coordinated with other divisions.",
+      },
+      {
+        kind: "timeline",
+        period: "August 2023 – December 2023 · Bandar Lampung",
+        title: "Teaching Assistant · Logic Course · Universitas Lampung",
+        description:
+          "Tutored students, prepared learning materials and practice questions, and supported course activities. Contributed to a 94% student pass rate during the teaching-assistant period.",
       },
     ],
   },
@@ -107,27 +193,16 @@ export const CHAPTERS: Chapter[] = [
     items: [
       {
         kind: "timeline",
-        period: "2020 – 2024",
-        title: "B.Sc. Informatics · University C",
-        description: "Focused on software engineering.",
+        period: "2022 – 2024 · 93 credits completed",
+        title: "Computer Science Studies (not completed) · Universitas Lampung",
+        description:
+          "Last recorded GPA: 3.51/4.00. Relevant coursework: Database Systems, Information Systems Analysis and Design, Statistics, and Probability.",
       },
       {
-        kind: "project",
-        title: "Front-End Developer Certificate",
-        description: "Issuer · 2023",
-        stack: ["React", "Web"],
-      },
-      {
-        kind: "project",
-        title: "Cloud Practitioner",
-        description: "Issuer · 2024",
-        stack: ["Cloud"],
-      },
-      {
-        kind: "project",
-        title: "IT Support Certificate",
-        description: "Issuer · 2022",
-        stack: ["Networking"],
+        kind: "timeline",
+        period: "2018 – 2021 · Cilegon, Banten",
+        title: "Senior High School · Science · SMAN 1 Cilegon",
+        description: "Average score: 89/100.",
       },
     ],
   },
@@ -141,24 +216,45 @@ export const CHAPTERS: Chapter[] = [
     items: [
       {
         kind: "project",
-        title: "Online Store",
-        description: "E-commerce app with cart and payments.",
-        stack: ["React", "Node.js", "MySQL"],
-        href: "#",
+        title: "ITMS One · Internal Administrative Management Application",
+        description:
+          "Ongoing workplace project at PT Krakatau Sarana Properti. Developed a Laravel and MySQL app for Purchase Requisition, Rencana Anggaran Biaya, and LHSTP workflows, migrating an earlier Microsoft Access process. Supports structured records, document retrieval, and easier revisions and history.",
+        stack: ["Laravel", "MySQL", "XAMPP", "phpMyAdmin", "Microsoft Access migration"],
       },
       {
         kind: "project",
-        title: "Analytics Dashboard",
-        description: "Real-time sales data visualization.",
-        stack: ["Vue", "Python", "Chart.js"],
-        href: "#",
+        title: "Portfolio Engine · Reusable Portfolio Website Template",
+        description:
+          "Ongoing independent project to create a reusable template for multiple personal portfolios, using a real-world portfolio as a pilot to evaluate flexibility.",
+        stack: ["Web development", "Reusable templates", "AI-assisted workflow"],
       },
       {
         kind: "project",
-        title: "Campus Chatbot",
-        description: "Q&A assistant for new students.",
-        stack: ["Python", "NLP", "API"],
-        href: "#",
+        title: "Personal Page & Interactive Portfolio",
+        description:
+          "Built and iteratively refined a personal web presence for professional information, interests, and selected projects, with AI-assisted implementation and hands-on review.",
+        stack: ["Personal website", "Interactive portfolio", "AI-assisted development"],
+      },
+      {
+        kind: "project",
+        title: "Nanti-Ingatkan-Aku · Personal Reminder Application",
+        description:
+          "Explored a reminder and information-organizing application focused on keeping useful records and reminders accessible.",
+        stack: ["Personal productivity", "AI-assisted development"],
+      },
+      {
+        kind: "project",
+        title: "Hallistic · Academic Building Booking System",
+        description:
+          "Contributed interface work and project documentation to a web-based university booking system backed by MySQL.",
+        stack: ["Web development", "MySQL", "UI", "Documentation"],
+      },
+      {
+        kind: "project",
+        title: "PROPLAN · Project Planning Information System",
+        description:
+          "Led a student team building a project-planning information system and coordinated team activities while contributing to implementation.",
+        stack: ["Java", "MySQL", "Team coordination"],
       },
     ],
   },
@@ -170,11 +266,16 @@ export const CHAPTERS: Chapter[] = [
     caption: "No signal, no connection. Let’s connect.",
     why: "// why an antenna? no signal, no connection",
     items: [
-      { kind: "call", title: "Let’s work together", from: "status: available for new projects" },
-      { kind: "action", label: "Send Email", href: "mailto:hello@email.com", primary: true },
-      { kind: "action", label: "WhatsApp", href: "#" },
-      { kind: "action", label: "Download CV (PDF)", href: "#" },
-      { kind: "action", label: "GitHub · LinkedIn", href: "#" },
+      {
+        kind: "call",
+        title: "Let’s connect",
+        from: `${CV_META.role} · ${CV_META.location}`,
+      },
+      { kind: "action", label: "Email · biankaazahirra@gmail.com", href: `mailto:${CV_META.email}`, primary: true },
+      { kind: "action", label: `Call · ${CV_META.phone}`, href: phoneHref },
+      { kind: "action", label: "WhatsApp", href: whatsappHref },
+      { kind: "action", label: "GitHub · biankazahirra", href: CV_META.github },
+      { kind: "action", label: "Personal Page", href: CV_META.personalPage },
     ],
   },
 ];
