@@ -64,10 +64,13 @@ const DECOR: Record<string, { tag: string; sub: string }> = {
 };
 
 function labelFor(layer: Layer) {
-  if (layer.app < 0) return DECOR[layer.id] ?? { tag: layer.id.toUpperCase(), sub: "decor" };
+  if (layer.app < 0) {
+    const item = DECOR[layer.id] ?? { tag: layer.id.toUpperCase(), sub: "decor" };
+    return { short: item.tag, detail: item.sub, detailShort: item.sub };
+  }
   const chapter = CHAPTERS[layer.app];
   const line = specLine(chapter.id);
-  return { tag: line.title, sub: line.detail };
+  return { short: line.title, detail: line.detail, detailShort: line.detailShort };
 }
 
 // Semantic CV for accessibility and SEO.
@@ -202,17 +205,27 @@ if (!webglAvailable) {
   const baseLayers = buildLayers();
   const V = new THREE.Vector3();
 
+  const leaderSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  leaderSvg.classList.add("leaders");
+  leaderSvg.setAttribute("aria-hidden", "true");
+  leaderSvg.setAttribute("preserveAspectRatio", "none");
+  stageEl.appendChild(leaderSvg);
+
   const layers = baseLayers.map((layer) => {
-    const { tag, sub } = labelFor(layer);
+    const text = labelFor(layer);
     const el = document.createElement(layer.app < 0 ? "div" : "button");
     el.className = "lb";
     el.style.setProperty("--c", layer.accent);
-    el.innerHTML = `${tag}<small>${sub}</small>`;
+    el.innerHTML = `<span class="lb-short"></span><small></small>`;
+    el.querySelector(".lb-short")!.textContent = text.short;
+    const detail = el.querySelector("small")!;
+    detail.textContent = text.detailShort;
+    detail.setAttribute("aria-label", text.detail);
     if (layer.app >= 0) {
       const chapter = CHAPTERS[layer.app];
       if (el instanceof HTMLButtonElement) {
         el.type = "button";
-        el.setAttribute("aria-label", `Open ${chapter.title}: ${tag}`);
+        el.setAttribute("aria-label", `Open ${chapter.title}: ${text.short}. ${text.detail}`);
         el.addEventListener("click", () => jumpToChapter(layer.app));
       }
     }
@@ -226,7 +239,14 @@ if (!webglAvailable) {
       }
     });
 
-    return { ...layer, el, ms, focus: 0 };
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    line.setAttribute("stroke", layer.accent);
+    line.setAttribute("stroke-width", "1");
+    dot.setAttribute("r", "2.2");
+    dot.setAttribute("fill", layer.accent);
+    leaderSvg.append(line, dot);
+    return { ...layer, el, line, dot, ms, focus: 0 };
   });
 
   for (const layer of layers) group.add(layer.group);
@@ -282,7 +302,7 @@ if (!webglAvailable) {
     const spread = mobile ? 0.5 : 1;
 
     group.rotation.set(...pose.rotation);
-    group.position.set(0, pose.position[1], pose.position[2]);
+    group.position.set(mobile ? 0.9 : 0.48, pose.position[1], pose.position[2]);
     group.scale.setScalar(pose.scale);
 
     for (const layer of layers) {
@@ -310,38 +330,61 @@ if (!webglAvailable) {
     const height = canvas.clientHeight;
 
     if (width > 1 && height > 1) {
-      for (const layer of layers) {
-        const focus = layer.focus;
+      const projected = layers.map((layer) => {
         V.set(layer.labelX - layer.group.position.x, layer.labelY - layer.group.position.y, 0)
           .applyMatrix4(layer.group.matrixWorld)
           .project(stage.camera);
         const labelX = (V.x * 0.5 + 0.5) * width;
         const labelY = (-V.y * 0.5 + 0.5) * height;
-        const isActive = layer.el.classList.contains("active");
-
-        if (mobile && isActive) {
-          layer.el.style.textAlign = "left";
-          layer.el.style.transform = `translate(12px, ${Math.round(height - 12)}px) translateY(-100%)`;
-        } else if (mobile) {
-          const labelWidth = layer.el.offsetWidth;
-          const labelHeight = layer.el.offsetHeight;
-          const x = Math.max(labelWidth + 8, Math.min(width - 8, labelX));
-          const y = Math.max(labelHeight / 2 + 8, Math.min(height - labelHeight / 2 - 8, labelY));
-          layer.el.style.textAlign = "right";
-          layer.el.style.transform = `translate(${x}px, ${y}px) translate(-100%, -50%)`;
-        } else {
-          layer.el.style.textAlign = "right";
-          layer.el.style.transform = `translate(${labelX}px, ${labelY}px) translate(-100%, -50%)`;
+        return { layer, anchorX: labelX, anchorY: labelY };
+      }).sort((a, b) => a.anchorY - b.anchorY);
+      const railX = 8;
+      const railWidth = Math.max(80, Math.floor(width * (mobile ? 0.44 : 0.34)) - railX);
+      const gap = 4;
+      const heights = projected.map(({ layer }) => {
+        layer.el.style.width = `${railWidth}px`;
+        return layer.el.getBoundingClientRect().height;
+      });
+      const total = heights.reduce((sum, height) => sum + height, 0) + gap * (heights.length - 1);
+      const top = Math.max(8, (height - total) / 2);
+      const positions: number[] = [];
+      projected.forEach((item, index) => {
+        const preferred = item.anchorY - heights[index] / 2;
+        positions[index] = Math.max(index ? positions[index - 1] + heights[index - 1] + gap : top, preferred);
+      });
+      const bottom = height - 8;
+      if (positions.length) {
+        positions[positions.length - 1] = Math.min(positions.at(-1)!, bottom - heights.at(-1)!);
+        for (let index = positions.length - 2; index >= 0; index--) {
+          positions[index] = Math.min(positions[index], positions[index + 1] - gap - heights[index]);
         }
-
-        const opacity = mobile
-          ? (layer.app < 0 ? 0.14 : 0.16 + 0.69 * focus) * explode
-          : (layer.app < 0 ? 0.5 : 1) * explode * (1 - dim * 0.7 * (1 - focus));
+        if (positions[0] < 8) {
+          const shift = 8 - positions[0];
+          positions.forEach((value, index) => (positions[index] = value + shift));
+        }
+      }
+      leaderSvg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      for (const [index, item] of projected.entries()) {
+        const { layer, anchorX, anchorY } = item;
+        const labelY = positions[index];
+        layer.el.style.left = `${railX}px`;
+        layer.el.style.top = `${labelY}px`;
+        const labelRect = layer.el.getBoundingClientRect();
+        const stageRect = stageEl.getBoundingClientRect();
+        const labelRight = labelRect.right - stageRect.left;
+        layer.line.setAttribute("x1", String(labelRight));
+        layer.line.setAttribute("y1", String(labelY + labelRect.height / 2));
+        layer.line.setAttribute("x2", String(Math.max(labelRight + 4, anchorX)));
+        layer.line.setAttribute("y2", String(anchorY));
+        layer.dot.setAttribute("cx", String(anchorX));
+        layer.dot.setAttribute("cy", String(anchorY));
+        const opacity = (layer.app >= 0 && layer.app === active ? 1 : 0.5) * explode;
         layer.el.style.opacity = String(clamp01(opacity));
-
+        layer.line.style.opacity = String(clamp01(opacity));
+        layer.dot.style.opacity = String(clamp01(opacity));
         if (layer.app >= 0) {
-          layer.el.tabIndex = opacity > 0.05 ? 0 : -1;
-          layer.el.style.pointerEvents = opacity > 0.05 ? "auto" : "none";
+          layer.el.tabIndex = 0;
+          layer.el.style.pointerEvents = "auto";
         }
       }
     }

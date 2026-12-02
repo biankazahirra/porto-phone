@@ -22,6 +22,7 @@ describe("specLine", () => {
     expect(specLine("experience")).toEqual({
       title: "BATTERY · 4 CYCLES",
       detail: "PT Krakatau Sarana Properti · Himakom",
+      detailShort: "PT Krakatau Sarana Properti · Himakom",
     });
   });
 
@@ -38,6 +39,7 @@ describe("specLine", () => {
       const line = specLine(chapter.id);
       expect(line.title.length).toBeGreaterThan(0);
       expect(line.detail.length).toBeGreaterThan(0);
+      expect(line.detailShort.length).toBeLessThanOrEqual(40);
     }
   });
 });
