@@ -39,7 +39,17 @@ export const CV_META = {
   email: "biankaazahirra@gmail.com",
   phone: "+62 895-1679-8196",
   github: "https://github.com/biankazahirra",
+  linkedin: "https://www.linkedin.com/in/bianka-zahirra-putri/",
   personalPage: "https://biankazahirra.vercel.app/",
+};
+
+export const CLOSING_COPY = {
+  headline: "Thank you for taking me apart. Let's build something together.",
+  supporting: "Available for new opportunities",
+  statuses: ["Assembling...", "Testing...", "Shipping ✓"],
+  screenStatus: "> status: all systems operational",
+  screenThanks: "Thank you",
+  repeat: "Take it apart again ↺",
 };
 
 const whatsappHref = `https://wa.me/${CV_META.phone.replace(/\D/g, "")}`;
@@ -275,6 +285,7 @@ export const CHAPTERS: Chapter[] = [
       { kind: "action", label: `Call · ${CV_META.phone}`, href: phoneHref },
       { kind: "action", label: "WhatsApp", href: whatsappHref },
       { kind: "action", label: "GitHub · biankazahirra", href: CV_META.github },
+      { kind: "action", label: "LinkedIn · biankazahirra", href: CV_META.linkedin },
       { kind: "action", label: "Personal Page", href: CV_META.personalPage },
     ],
   },

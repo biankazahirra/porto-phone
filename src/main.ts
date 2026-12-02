@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { CHAPTERS } from "./content/cv";
+import { CHAPTERS, CLOSING_COPY } from "./content/cv";
 import { specLine } from "./content/labels";
 import { buildLayers, type Layer } from "./scene/layers";
 import { createStage } from "./scene/stage";
@@ -147,6 +147,42 @@ const chapterSections = CHAPTERS.map((ch, index) => {
   return section;
 });
 
+const closingSection = document.createElement("section");
+closingSection.className = "closing";
+closingSection.id = "closing";
+closingSection.style.setProperty("--c", CHAPTERS.find((chapter) => chapter.id === "contact")!.accent);
+const closingTitle = document.createElement("h1");
+closingTitle.textContent = CLOSING_COPY.headline;
+const closingSupport = document.createElement("p");
+closingSupport.textContent = CLOSING_COPY.supporting;
+const closingActions = document.createElement("nav");
+closingActions.className = "closing-actions";
+closingActions.setAttribute("aria-label", "Contact links");
+const contactActions = CHAPTERS.find((chapter) => chapter.id === "contact")!.items
+  .filter((item) => item.kind === "action");
+for (const item of contactActions) {
+  if (item.kind !== "action") continue;
+  const link = document.createElement("a");
+  link.className = `tg action-link${item.primary ? " primary" : ""}`;
+  link.href = item.href;
+  link.textContent = item.label;
+  if (item.href.startsWith("http")) {
+    link.target = "_blank";
+    link.rel = "noreferrer";
+  }
+  closingActions.appendChild(link);
+}
+const repeatButton = document.createElement("button");
+repeatButton.className = "closing-repeat";
+repeatButton.type = "button";
+repeatButton.textContent = CLOSING_COPY.repeat;
+repeatButton.addEventListener("click", () => window.scrollTo({
+  top: 0,
+  behavior: reducedMotion ? "auto" : "smooth",
+}));
+closingSection.append(closingTitle, closingSupport, closingActions, repeatButton);
+chapterList.parentElement!.appendChild(closingSection);
+
 function jumpToChapter(index: number) {
   chapterSections[Math.min(CHAPTERS.length - 1, Math.max(0, index))].scrollIntoView({
     behavior: reducedMotion ? "auto" : "smooth",
@@ -206,6 +242,11 @@ if (!webglAvailable) {
   leaderSvg.setAttribute("aria-hidden", "true");
   leaderSvg.setAttribute("preserveAspectRatio", "none");
   stageEl.appendChild(leaderSvg);
+  const statusEl = document.createElement("div");
+  statusEl.className = "closing-status";
+  statusEl.setAttribute("aria-live", "polite");
+  statusEl.hidden = true;
+  stageEl.appendChild(statusEl);
 
   const layers = baseLayers.map((layer) => {
     const labelEnabled = layer.id !== "back" && layer.id !== "camera";
@@ -254,6 +295,9 @@ if (!webglAvailable) {
   const last = layers[layers.length - 1];
 
   let active = -2;
+  let closingTarget = false;
+  let closingMs = 0;
+  let screenOn = false;
   let transition: { start: number; from: number[] } | null = null;
   let lastCap = "";
 
@@ -274,7 +318,7 @@ if (!webglAvailable) {
     stageEl.style.setProperty("--c", next < 0 ? "var(--teal)" : CHAPTERS[next].accent);
 
     for (const layer of layers) {
-      layer.el.classList.toggle("active", next >= 0 && layer.app === next);
+      if (layer.labelEnabled) layer.el.classList.toggle("active", next >= 0 && layer.app === next);
     }
 
     if (next < 0) {
@@ -302,14 +346,36 @@ if (!webglAvailable) {
     group.position.set(mobile ? 0.9 : 0.48, pose.position[1], pose.position[2]);
     group.scale.setScalar(pose.scale);
 
-    for (const layer of layers) {
+    const closingTime = reducedMotion && closingTarget ? 1150 : closingMs;
+    const closingProgress = clamp01(closingTime / 1150);
+    const rotateProgress = ease(clamp01((closingTime - 790) / 210));
+    const screenProgress = clamp01((closingTime - 1000) / 150);
+    if (closingTarget || closingMs > 0) {
+      group.rotation.set(
+        pose.rotation[0] * (1 - rotateProgress),
+        pose.rotation[1] * (1 - rotateProgress),
+        pose.rotation[2] * (1 - rotateProgress),
+      );
+      group.position.set(mobile ? 0.9 : 0.48, pose.position[1] * (1 - closingProgress), 0);
+    }
+
+    for (const [layerIndex, layer] of layers.entries()) {
       const focus = layer.focus;
       const base =
         layer === last ? 1 - 0.88 * explode : layer === first ? 1 - 0.4 * explode : 0.92;
-      const opacity = base * (1 - dim * (1 - focus) * (layer.app < 0 ? 1.1 : 1));
+      const normalOpacity = base * (1 - dim * (1 - focus) * (layer.app < 0 ? 1.1 : 1));
+      const reverseIndex = layers.length - layerIndex - 1;
+      const layerAssembly = closingTarget || closingMs > 0
+        ? ease(clamp01((closingTime - reverseIndex * 65) / 260))
+        : 0;
+      const opacity = normalOpacity + (1 - normalOpacity) * layerAssembly;
 
       layer.group.position.z =
         layer.stackedZ + (layer.explodedZ * spread - layer.stackedZ) * explode + focus * 0.45;
+      if (closingTarget || closingMs > 0) {
+        layer.group.position.z += (layer.stackedZ - layer.group.position.z) * layerAssembly;
+        if (layer.id === "display") layer.group.position.z += 0.035 * screenProgress;
+      }
       layer.group.scale.setScalar(1 + 0.04 * focus);
 
       for (const { m, b } of layer.ms) {
@@ -375,7 +441,7 @@ if (!webglAvailable) {
         layer.line.setAttribute("y2", String(anchorY));
         layer.dot.setAttribute("cx", String(anchorX));
         layer.dot.setAttribute("cy", String(anchorY));
-        const opacity = (layer.app >= 0 && layer.app === active ? 1 : 0.5) * explode;
+        const opacity = (layer.app >= 0 && layer.app === active ? 1 : 0.5) * explode * (1 - closingProgress);
         layer.el.style.opacity = String(clamp01(opacity));
         layer.line.style.opacity = String(clamp01(opacity));
         layer.dot.style.opacity = String(clamp01(opacity));
@@ -386,6 +452,15 @@ if (!webglAvailable) {
       }
     }
 
+    const nextScreenOn = screenProgress > 0;
+    if (nextScreenOn !== screenOn) {
+      screenOn = nextScreenOn;
+      layers.find((layer) => layer.id === "display")?.setClosingScreen?.(screenOn);
+    }
+    const statusIndex = closingTime < 760 ? 0 : closingTime < 1000 ? 1 : 2;
+    statusEl.textContent = CLOSING_COPY.statuses[statusIndex];
+    statusEl.hidden = closingTime <= 0 || closingTime >= 1150;
+
     pb.style.width = `${clamp01(scrollY / maxScroll) * 100}%`;
     hint.style.opacity = introProgress < 0.02 ? "1" : "0";
 
@@ -395,6 +470,8 @@ if (!webglAvailable) {
   if (reducedMotion) {
     document.body.classList.add("static-fallback");
     setProgress(100);
+    closingTarget = true;
+    closingMs = 1150;
     renderScene(1);
     finishLoading();
   } else {
@@ -415,6 +492,13 @@ if (!webglAvailable) {
       { rootMargin: "-49.5% 0px -49.5% 0px", threshold: 0 },
     );
     for (const section of chapterSections) observer.observe(section);
+
+    const closingObserver = new IntersectionObserver((entries) => {
+      const entering = entries.some((entry) => entry.isIntersecting);
+      closingTarget = entering;
+      if (entering) setActive(CHAPTERS.length - 1);
+    }, { rootMargin: "-49.5% 0px -49.5% 0px", threshold: 0 });
+    closingObserver.observe(closingSection);
 
     let introSmooth = 0;
     let lastFrame = performance.now();
@@ -438,6 +522,10 @@ if (!webglAvailable) {
           for (const layer of layers) layer.focus = active >= 0 && layer.app === active ? 1 : 0;
           transition = null;
         }
+      }
+
+      if (!reducedMotion) {
+        closingMs = Math.max(0, Math.min(1150, closingMs + dt * 1000 * (closingTarget ? 1 : -1)));
       }
 
       renderScene(introSmooth);

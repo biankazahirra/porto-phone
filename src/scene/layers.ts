@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { CLOSING_COPY } from "../content/cv";
 
 export type Layer = {
   id: string;
@@ -9,6 +10,7 @@ export type Layer = {
   labelX: number;
   labelY: number;
   app: number;
+  setClosingScreen?: (enabled: boolean) => void;
 };
 
 const PLATE = 0x10151f;
@@ -88,38 +90,58 @@ function addBox(
   return mesh;
 }
 
-function displayTexture() {
+function displayTexture(screenStatus: string, screenThanks: string) {
   const canvas = document.createElement("canvas");
   canvas.width = 260;
   canvas.height = 560;
   const ctx = canvas.getContext("2d")!;
-  const gradient = ctx.createLinearGradient(0, 0, 260, 560);
-  gradient.addColorStop(0, "#0e2a3a");
-  gradient.addColorStop(1, "#2a1458");
-  ctx.fillStyle = gradient;
-  ctx.fillRect(0, 0, 260, 560);
-
-  ctx.fillStyle = "#a78bfa";
-  ctx.font = "700 18px monospace";
-  ctx.fillText("> render(projects)", 22, 70);
-
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "700 40px sans-serif";
-  ctx.fillText("Your", 22, 130);
-  ctx.fillText("Work", 22, 175);
-
-  ctx.fillStyle = "rgba(255,255,255,.15)";
-  for (let i = 0; i < 6; i++) {
-    ctx.beginPath();
-    ctx.arc(52 + (i % 3) * 78, 330 + Math.floor(i / 3) * 90, 28, 0, 7);
-    ctx.fill();
-  }
-
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.repeat.set(1 / 1.3, 1 / 2.8);
   texture.offset.set(0.5, 0.5);
-  return texture;
+  const draw = (closing = false) => {
+    const gradient = ctx.createLinearGradient(0, 0, 260, 560);
+    gradient.addColorStop(0, closing ? "#07342f" : "#0e2a3a");
+    gradient.addColorStop(1, closing ? "#123d60" : "#2a1458");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, 260, 560);
+    if (closing) {
+      ctx.fillStyle = "#5eead4";
+      ctx.font = "700 15px monospace";
+      const statusWords = screenStatus.split(" ");
+      let statusLine = "";
+      let statusY = 66;
+      for (const word of statusWords) {
+        const next = statusLine ? `${statusLine} ${word}` : word;
+        if (ctx.measureText(next).width > 224 && statusLine) {
+          ctx.fillText(statusLine, 18, statusY);
+          statusLine = word;
+          statusY += 22;
+        } else statusLine = next;
+      }
+      ctx.fillText(statusLine, 18, statusY);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 34px sans-serif";
+      ctx.fillText(screenThanks, 18, 170);
+    } else {
+      ctx.fillStyle = "#a78bfa";
+      ctx.font = "700 18px monospace";
+      ctx.fillText("> render(projects)", 22, 70);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 40px sans-serif";
+      ctx.fillText("Your", 22, 130);
+      ctx.fillText("Work", 22, 175);
+      ctx.fillStyle = "rgba(255,255,255,.15)";
+      for (let i = 0; i < 6; i++) {
+        ctx.beginPath();
+        ctx.arc(52 + (i % 3) * 78, 330 + Math.floor(i / 3) * 90, 28, 0, 7);
+        ctx.fill();
+      }
+    }
+    texture.needsUpdate = true;
+  };
+  draw();
+  return { texture, setClosingScreen: draw };
 }
 
 export function buildLayers(): Layer[] {
@@ -133,9 +155,10 @@ export function buildLayers(): Layer[] {
     labelX: number,
     labelY: number,
     app: number,
+    setClosingScreen?: (enabled: boolean) => void,
   ) => {
     group.position.z = stackedZ;
-    layers.push({ id, group, stackedZ, explodedZ, accent, labelX, labelY, app });
+    layers.push({ id, group, stackedZ, explodedZ, accent, labelX, labelY, app, setClosingScreen });
   };
 
   add("back", plate(roundedShape(1.4, 2.9, 0.24), 0.03, "#64748b", 0.08), -0.07, -2.9, "#64748b", -0.7, 1.3, -1);
@@ -180,13 +203,14 @@ export function buildLayers(): Layer[] {
   antennaShape.holes.push(roundedShape(1.28, 2.78, 0.19));
   add("antenna", plate(antennaShape, 0.03, "#fb7185", 0.7), 0.02, 0.15, "#fb7185", -0.68, -0.45, 5);
 
-  const display = plate(roundedShape(1.3, 2.8, 0.2), 0.03, "#a78bfa", 0.1);
-  const screen = display.children[0] as THREE.Mesh;
+  const displayPlate = plate(roundedShape(1.3, 2.8, 0.2), 0.03, "#a78bfa", 0.1);
+  const screen = displayPlate.children[0] as THREE.Mesh;
+  const displayArt = displayTexture(CLOSING_COPY.screenStatus, CLOSING_COPY.screenThanks);
   screen.material = new THREE.MeshBasicMaterial({
-    map: displayTexture(),
+    map: displayArt.texture,
     transparent: true,
   });
-  add("display", display, 0.055, 0.7, "#a78bfa", -0.65, -0.7, 4);
+  add("display", displayPlate, 0.055, 0.7, "#a78bfa", -0.65, -0.7, 4, displayArt.setClosingScreen);
 
   const sim = plate(roundedShape(0.5, 0.7, 0.06), 0.03, "#5eead4", 0.5);
   sim.position.set(-0.38, -0.95, 0);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CHAPTERS, CV_META } from "./cv";
+import { CHAPTERS, CLOSING_COPY, CV_META } from "./cv";
 
 describe("chapters", () => {
   it("has six chapters in PRD order", () => {
@@ -31,5 +31,11 @@ describe("chapters", () => {
     for (const value of Object.values(CV_META)) {
       expect(value.length).toBeGreaterThan(0);
     }
+  });
+
+  it("keeps closing copy and statuses in the CV data", () => {
+    expect(CLOSING_COPY.headline).toContain("Thank you for taking me apart.");
+    expect(CLOSING_COPY.statuses).toEqual(["Assembling...", "Testing...", "Shipping ✓"]);
+    expect(CLOSING_COPY.screenStatus).toContain("all systems operational");
   });
 });
