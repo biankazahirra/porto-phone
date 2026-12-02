@@ -26,11 +26,17 @@ export function createStage(canvas: HTMLCanvasElement): Stage {
   const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 50);
   camera.position.z = 8.5;
 
+  // Measure the canvas element, not the window, so mobile address-bar resizes are ignored.
   const resize = () => {
-    renderer.setSize(innerWidth, innerHeight, false);
-    camera.aspect = innerWidth / innerHeight;
+    const width = Math.max(1, Math.round(canvas.clientWidth));
+    const height = Math.max(1, Math.round(canvas.clientHeight));
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.position.z = height < 500 ? 7.2 : 8.5;
     camera.updateProjectionMatrix();
   };
+
+  new ResizeObserver(resize).observe(canvas);
   resize();
 
   return { scene, camera, renderer, resize };

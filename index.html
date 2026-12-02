@@ -12,17 +12,40 @@
   </head>
   <body>
     <a class="skip" href="#cv">Skip to CV</a>
-    <div id="stage">
-      <canvas id="gl"></canvas>
-      <div id="loading">Loading...</div>
-      <div id="nogl" hidden>3D is unavailable. The CV is ready below.</div>
-      <div id="pb"></div>
-      <div id="hint">scroll</div>
-      <button id="skip">Skip to Contact</button>
-      <div id="cap"><small></small><b></b><span></span></div>
-      <div id="rd"></div>
+
+    <div id="loading" role="status" aria-live="polite">
+      <div class="loading-box">
+        <span class="loading-label">Assembling device</span>
+        <div class="loading-track"><i id="loadbar"></i></div>
+        <span class="loading-pct" id="loadpct">0%</span>
+      </div>
     </div>
-    <div id="space"></div>
+
+    <div class="layout">
+      <div id="stage">
+        <canvas id="gl"></canvas>
+        <div id="nogl" hidden>3D is unavailable. The CV is ready below.</div>
+        <div id="pb"></div>
+        <div id="hint">scroll</div>
+        <div id="cap"><small></small><b></b><span></span></div>
+      </div>
+
+      <div class="content">
+        <section class="intro" id="intro">
+          <p class="intro-tag">PORTFOLIO · 2026</p>
+          <h1>Bianka’s<br />Portfolio</h1>
+          <p class="intro-role">IT &amp; Management System Operations Support</p>
+          <p class="intro-copy">
+            Scroll to take the device apart. Each component is a chapter of my CV.
+          </p>
+          <span class="intro-hint">Scroll ↓</span>
+        </section>
+
+        <main class="chapters" id="chapters"></main>
+      </div>
+    </div>
+
+    <button id="skip">Skip to Contact</button>
     <main id="cv"></main>
     <script type="module" src="/src/main.ts"></script>
   </body>
