@@ -160,18 +160,19 @@ closingActions.className = "closing-actions";
 closingActions.setAttribute("aria-label", "Contact links");
 const contactActions = CHAPTERS.find((chapter) => chapter.id === "contact")!.items
   .filter((item) => item.kind === "action");
-for (const item of contactActions) {
-  if (item.kind !== "action") continue;
-  const link = document.createElement("a");
-  link.className = `tg action-link${item.primary ? " primary" : ""}`;
-  link.href = item.href;
-  link.textContent = item.label;
-  if (item.href.startsWith("http")) {
-    link.target = "_blank";
-    link.rel = "noreferrer";
-  }
-  closingActions.appendChild(link);
+const emailAction = contactActions.find((item) => item.kind === "action" && item.href.startsWith("mailto:"));
+if (emailAction?.kind === "action") {
+  const emailLink = document.createElement("a");
+  emailLink.className = "tg action-link primary closing-email";
+  emailLink.href = emailAction.href;
+  emailLink.textContent = emailAction.label;
+  closingActions.appendChild(emailLink);
 }
+const moreWaysLink = document.createElement("a");
+moreWaysLink.className = "closing-more";
+moreWaysLink.href = "#chapter-contact";
+moreWaysLink.textContent = CLOSING_COPY.moreWays;
+closingActions.appendChild(moreWaysLink);
 const repeatButton = document.createElement("button");
 repeatButton.className = "closing-repeat";
 repeatButton.type = "button";
@@ -472,6 +473,8 @@ if (!webglAvailable) {
     setProgress(100);
     closingTarget = true;
     closingMs = 1150;
+    stageEl.classList.add("closing-active");
+    cap(CLOSING_COPY.captionCode, CLOSING_COPY.captionTitle, "");
     renderScene(1);
     finishLoading();
   } else {
@@ -496,7 +499,18 @@ if (!webglAvailable) {
     const closingObserver = new IntersectionObserver((entries) => {
       const entering = entries.some((entry) => entry.isIntersecting);
       closingTarget = entering;
-      if (entering) setActive(CHAPTERS.length - 1);
+      if (entering) {
+        setActive(CHAPTERS.length - 1);
+        stageEl.classList.add("closing-active");
+        cap(CLOSING_COPY.captionCode, CLOSING_COPY.captionTitle, "");
+      } else {
+        stageEl.classList.remove("closing-active");
+        if (active === CHAPTERS.length - 1) {
+          const contact = CHAPTERS[CHAPTERS.length - 1];
+          const line = specLine(contact.id);
+          cap(`${String(CHAPTERS.length).padStart(2, "0")} / ${line.title}`, contact.title, contact.caption);
+        }
+      }
     }, { rootMargin: "-49.5% 0px -49.5% 0px", threshold: 0 });
     closingObserver.observe(closingSection);
 

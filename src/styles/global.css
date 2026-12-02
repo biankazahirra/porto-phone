@@ -13,6 +13,11 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 
 body {
@@ -332,6 +337,16 @@ body {
   padding: 0.65em 0.9em;
   align-items: center;
   text-decoration: none;
+}
+
+.closing-more {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--teal);
+  font: 500 12px/1.4 var(--font-mono);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .closing-repeat {
@@ -654,7 +669,6 @@ body.static-fallback #stage {
 }
 
 body.static-fallback .dots,
-body.static-fallback #cap,
 body.static-fallback #hint,
 body.static-fallback #pb,
 body.static-fallback .lb {
@@ -731,6 +745,14 @@ body.static-fallback .lb {
   .closing-actions {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .closing-more {
+    width: fit-content;
+  }
+
+  #stage.closing-active #cap small {
+    display: block;
   }
 
   .closing-status {

@@ -50,6 +50,9 @@ export const CLOSING_COPY = {
   screenStatus: "> status: all systems operational",
   screenThanks: "Thank you",
   repeat: "Take it apart again ↺",
+  captionCode: "END / SYSTEM STATUS",
+  captionTitle: "All systems operational.",
+  moreWays: "More ways to reach me ↑",
 };
 
 const whatsappHref = `https://wa.me/${CV_META.phone.replace(/\D/g, "")}`;
