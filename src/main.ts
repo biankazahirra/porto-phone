@@ -57,16 +57,12 @@ function hasWebGL() {
 }
 const webglAvailable = hasWebGL();
 
-const DECOR: Record<string, { tag: string; sub: string }> = {
-  back: { tag: "BACK COVER", sub: "decor" },
-  camera: { tag: "CAMERA", sub: "decor - no CV match" },
-  glass: { tag: "FRONT GLASS", sub: "decor" },
-};
+const DECOR: Record<string, string> = { glass: "FRONT GLASS" };
 
 function labelFor(layer: Layer) {
   if (layer.app < 0) {
-    const item = DECOR[layer.id] ?? { tag: layer.id.toUpperCase(), sub: "decor" };
-    return { short: item.tag, detail: item.sub, detailShort: item.sub };
+    const short = DECOR[layer.id] ?? layer.id.toUpperCase();
+    return { short, detail: "decor", detailShort: "decor" };
   }
   const chapter = CHAPTERS[layer.app];
   const line = specLine(chapter.id);

@@ -138,19 +138,6 @@ export function buildLayers(): Layer[] {
     layers.push({ id, group, stackedZ, explodedZ, accent, labelX, labelY, app });
   };
 
-  add("back", plate(roundedShape(1.4, 2.9, 0.24), 0.03, "#64748b", 0.08), -0.07, -2.9, "#64748b", -0.7, 1.3, -1);
-
-  const cameraModule = plate(roundedShape(0.66, 0.66, 0.14), 0.04, "#94a3b8", 0.1);
-  cameraModule.position.set(0.38, 1.05, 0);
-  for (const [x, y] of [
-    [-0.16, 0.14],
-    [0.16, 0.14],
-    [0, -0.17],
-  ]) {
-    addBox(cameraModule, [0.22, 0.22, 0.06], "#94a3b8", x, y, -0.04, 0.3);
-  }
-  add("camera", cameraModule, -0.12, -2.3, "#94a3b8", 0.05, 1.05, -1);
-
   add("battery", plate(roundedShape(1.1, 1.7, 0.1), 0.12, "#fbbf24", 0.3), -0.03, -1.7, "#fbbf24", -0.55, 0.8, 2);
 
   const storage = plate(roundedShape(1.0, 0.9, 0.08), 0.05, "#a3e635", 0.25);
