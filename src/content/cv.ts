@@ -34,7 +34,7 @@ export type Chapter = {
 
 export const CV_META = {
   name: "Bianka Zahirra Putri",
-  role: "IT & Management System Operations Support",
+  role: "Operations Support – IT & Management System",
   location: "Cilegon, Banten, Indonesia",
   email: "biankaazahirra@gmail.com",
   phone: "+62 895-1679-8196",
@@ -169,7 +169,7 @@ export const CHAPTERS: Chapter[] = [
       {
         kind: "timeline",
         period: "May 2025 – Present · Cilegon, Banten",
-        title: "IT & Management System Operational Support · PT Krakatau Sarana Properti",
+        title: "Operations Support – IT & Management System · PT Krakatau Sarana Properti",
         description:
           "Prepare 15–20 LHSTP and vendor invoice documents monthly. Coordinate vendors and internal PICs, maintain PO and contract records, hand over invoice documents to Accounting, and consolidate KPI reports for ITMS and 21 other divisions using Excel.",
       },
