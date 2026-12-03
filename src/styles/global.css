@@ -856,3 +856,11 @@ body.static-fallback .lb {
 
   .closing-repeat { grid-column: 2; }
 }
+
+.case-study-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--violet);
+  text-underline-offset: 0.25em;
+}

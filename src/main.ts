@@ -73,6 +73,10 @@ function labelFor(layer: Layer) {
   return { short: line.title, detail: line.detail, detailShort: line.detailShort };
 }
 
+function caseStudyLink(href?: string): string {
+  return href ? `<a class="case-study-link" href="${href}">View case study</a>` : "";
+}
+
 // Semantic CV for accessibility and SEO.
 cv.innerHTML = CHAPTERS.map((ch) => {
   const items = ch.items
@@ -87,7 +91,7 @@ cv.innerHTML = CHAPTERS.map((ch) => {
         case "skillGroup":
           return `<p><strong>${item.category}</strong>: ${item.skills.join(" · ")}</p>`;
         case "project":
-          return `<article><h3>${item.title}</h3><p>${item.description}</p><p>${item.stack.join(", ")}</p></article>`;
+          return `<article><h3>${item.title}</h3><p>${item.description}</p><p>${item.stack.join(", ")}</p>${caseStudyLink(item.href)}</article>`;
         case "timeline":
           return `<article><p><small>${item.period}</small></p><h3>${item.title}</h3><p>${item.description}</p></article>`;
         case "action":
@@ -111,7 +115,7 @@ function itemHtml(item: (typeof CHAPTERS)[number]["items"][number]): string {
     case "skillGroup":
       return `<div class="card"><b>${item.category}</b><div class="chips">${item.skills.map((skill) => `<span>${skill}</span>`).join("")}</div></div>`;
     case "project":
-      return `<div class="card"><b>${item.title}</b><p>${item.description}</p><p class="mut">${item.stack.join(" · ")}</p></div>`;
+      return `<div class="card"><b>${item.title}</b><p>${item.description}</p><p class="mut">${item.stack.join(" · ")}</p>${caseStudyLink(item.href)}</div>`;
     case "timeline":
       return `<div class="tl"><small>${item.period}</small><b>${item.title}</b><p>${item.description}</p></div>`;
     case "action":

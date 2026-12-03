@@ -232,6 +232,7 @@ export const CHAPTERS: Chapter[] = [
         title: "ITMS One · Internal Administrative Management Application",
         description:
           "Ongoing workplace project at PT Krakatau Sarana Properti. Developed a Laravel and MySQL app for Purchase Requisition, Rencana Anggaran Biaya, and LHSTP workflows, migrating an earlier Microsoft Access process. Supports structured records, document retrieval, and easier revisions and history.",
+        href: "/case-studies/itms-one.html",
         stack: ["Laravel", "MySQL", "XAMPP", "phpMyAdmin", "Microsoft Access migration"],
       },
       {
