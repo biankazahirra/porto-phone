@@ -290,9 +290,14 @@ body {
   line-height: 1.5;
 }
 
+.cv-footer {
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem 1rem 3rem;
+}
+
 .cv-download {
   --c: var(--teal);
-  align-self: flex-start;
   min-height: 44px;
 }
 
