@@ -157,7 +157,7 @@ const closingSupport = document.createElement("p");
 closingSupport.textContent = CLOSING_COPY.supporting;
 const closingActions = document.createElement("nav");
 closingActions.className = "closing-actions";
-closingActions.setAttribute("aria-label", "Contact links");
+closingActions.setAttribute("aria-label", "Contact and CV");
 const contactActions = CHAPTERS.find((chapter) => chapter.id === "contact")!.items
   .filter((item) => item.kind === "action");
 const emailAction = contactActions.find((item) => item.kind === "action" && item.href.startsWith("mailto:"));
@@ -168,6 +168,12 @@ if (emailAction?.kind === "action") {
   emailLink.textContent = emailAction.label;
   closingActions.appendChild(emailLink);
 }
+const cvLink = document.createElement("a");
+cvLink.className = "tg action-link";
+cvLink.href = "/Bianka_Zahirra_Putri_Master_CV.pdf";
+cvLink.download = "";
+cvLink.textContent = "Download CV (PDF)";
+closingActions.appendChild(cvLink);
 const moreWaysLink = document.createElement("a");
 moreWaysLink.className = "closing-more";
 moreWaysLink.href = "#chapter-contact";
