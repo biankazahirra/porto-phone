@@ -10,7 +10,7 @@ export type Layer = {
   labelX: number;
   labelY: number;
   app: number;
-  setClosingScreen?: (enabled: boolean) => void;
+  setClosingScreen?: (enabled: boolean, reflection: number) => void;
 };
 
 const PLATE = 0x10151f;
@@ -99,13 +99,22 @@ function displayTexture(screenStatus: string, screenThanks: string) {
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.repeat.set(1 / 1.3, 1 / 2.8);
   texture.offset.set(0.5, 0.5);
-  const draw = (closing = false) => {
+  const draw = (closing = false, reflection = -1) => {
     const gradient = ctx.createLinearGradient(0, 0, 260, 560);
     gradient.addColorStop(0, closing ? "#07342f" : "#0e2a3a");
     gradient.addColorStop(1, closing ? "#123d60" : "#2a1458");
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, 260, 560);
     if (closing) {
+      if (reflection >= 0 && reflection < 1) {
+        const x = -200 + reflection * 590;
+        const sheen = ctx.createLinearGradient(x, 0, x + 68, 22);
+        sheen.addColorStop(0, "transparent");
+        sheen.addColorStop(0.55, "rgba(210, 255, 249, 0.18)");
+        sheen.addColorStop(1, "transparent");
+        ctx.fillStyle = sheen;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
       ctx.fillStyle = "#5eead4";
       ctx.font = "700 15px monospace";
       const statusWords = screenStatus.split(" ");
@@ -155,7 +164,7 @@ export function buildLayers(): Layer[] {
     labelX: number,
     labelY: number,
     app: number,
-    setClosingScreen?: (enabled: boolean) => void,
+    setClosingScreen?: (enabled: boolean, reflection: number) => void,
   ) => {
     group.position.z = stackedZ;
     layers.push({ id, group, stackedZ, explodedZ, accent, labelX, labelY, app, setClosingScreen });

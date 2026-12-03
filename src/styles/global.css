@@ -864,3 +864,19 @@ body.static-fallback .lb {
   color: var(--violet);
   text-underline-offset: 0.25em;
 }
+
+.circuit-trace {
+  display: block;
+  width: 116px;
+  height: auto;
+  margin-bottom: 0.7rem;
+  color: var(--c);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+#cv .circuit-trace + h2 { margin-top: 0; }
+
+@media (max-width: 899px) {
+  .circuit-trace { width: 72px; }
+}

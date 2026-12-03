@@ -77,6 +77,11 @@ function caseStudyLink(href?: string): string {
   return href ? `<a class="case-study-link" href="${href}">View case study</a>` : "";
 }
 
+const circuitTrace = `<svg class="circuit-trace" aria-hidden="true" focusable="false" viewBox="0 0 116 16">
+  <path d="M3 13h61l10-10h38" fill="none" stroke="currentColor"/>
+  <g fill="currentColor"><circle cx="3" cy="13" r="2"/><circle cx="112" cy="3" r="2"/></g>
+</svg>`;
+
 // Semantic CV for accessibility and SEO.
 cv.innerHTML = CHAPTERS.map((ch) => {
   const items = ch.items
@@ -101,7 +106,7 @@ cv.innerHTML = CHAPTERS.map((ch) => {
       }
     })
     .join("");
-  return `<section id="cv-${ch.id}"><h2>${ch.title}</h2><p>${ch.caption}</p><p class="cv-why">${ch.why}</p>${items}</section>`;
+  return `<section id="cv-${ch.id}" style="--c:${ch.accent}">${circuitTrace}<h2>${ch.title}</h2><p>${ch.caption}</p><p class="cv-why">${ch.why}</p>${items}</section>`;
 }).join("");
 
 function itemHtml(item: (typeof CHAPTERS)[number]["items"][number]): string {
@@ -135,6 +140,7 @@ const chapterSections = CHAPTERS.map((ch, index) => {
   const line = specLine(ch.id);
   section.innerHTML = `
     <header class="ch-head">
+      ${circuitTrace}
       <p class="ch-code">${String(index + 1).padStart(2, "0")} / ${line.title}</p>
       <h2>${ch.title}</h2>
       <p class="ch-caption">${ch.caption}</p>
@@ -325,7 +331,10 @@ if (!webglAvailable) {
   let active = -2;
   let closingTarget = false;
   let closingMs = 0;
+  const display = layers.find((layer) => layer.id === "display");
+  let reflectionStart = 0;
   let screenOn = false;
+  let reflectionStep = -1;
   let transition: { start: number; from: number[] } | null = null;
   let lastCap = "";
 
@@ -488,9 +497,18 @@ if (!webglAvailable) {
     }
 
     const nextScreenOn = screenProgress > 0;
-    if (nextScreenOn !== screenOn) {
+    let nextStep = -1;
+    if (closingTarget && screenProgress === 1) {
+      const now = performance.now();
+      if (!reflectionStart) reflectionStart = now;
+      nextStep = reducedMotion ? 18 : Math.min(32, Math.floor((now - reflectionStart) / 32));
+    } else {
+      reflectionStart = 0;
+    }
+    if (nextScreenOn !== screenOn || nextStep !== reflectionStep) {
       screenOn = nextScreenOn;
-      layers.find((layer) => layer.id === "display")?.setClosingScreen?.(screenOn);
+      reflectionStep = nextStep;
+      display?.setClosingScreen?.(screenOn, reflectionStep / 32);
     }
     const statusIndex = closingTime < 760 ? 0 : closingTime < 1000 ? 1 : 2;
     statusEl.textContent = CLOSING_COPY.statuses[statusIndex];
