@@ -529,6 +529,11 @@ if (!webglAvailable) {
     );
     for (const section of chapterSections) observer.observe(section);
 
+    // Let the sticky mobile stage slide up if the closing content needs more room.
+    new ResizeObserver(([entry]) => {
+      stageEl.style.setProperty("--closing-height", `${entry.borderBoxSize[0].blockSize}px`);
+    }).observe(closingSection, { box: "border-box" });
+
     const closingObserver = new IntersectionObserver((entries) => {
       const entering = entries.some((entry) => entry.isIntersecting);
       closingTarget = entering;
