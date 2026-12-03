@@ -101,6 +101,16 @@ body {
   z-index: 5;
 }
 
+#hint.label-hint {
+  width: max-content;
+  max-width: calc(100% - 24px);
+  bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+  letter-spacing: normal;
+  opacity: 1;
+  pointer-events: none;
+}
+
 #cap {
   position: absolute;
   z-index: 5;
@@ -151,6 +161,27 @@ body {
   opacity: 0;
   pointer-events: none;
   cursor: pointer;
+}
+
+button.lb {
+  padding-right: 22px;
+}
+
+button.lb:enabled {
+  pointer-events: auto;
+}
+
+button.lb::after {
+  content: "→";
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+button.lb:enabled:hover,
+button.lb:focus-visible {
+  border-color: currentColor;
 }
 
 .lb-short {
@@ -704,6 +735,13 @@ body.static-fallback .lb {
 
   #cap span {
     display: none;
+  }
+
+  #hint.label-hint {
+    left: auto;
+    right: 10px;
+    width: 48%;
+    transform: none;
   }
 
   .dots {

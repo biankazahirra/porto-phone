@@ -347,6 +347,7 @@ if (!webglAvailable) {
 
     const closingTime = reducedMotion && closingTarget ? 1150 : closingMs;
     const closingProgress = clamp01(closingTime / 1150);
+    const labelsReady = explode > 0.5 && !closingTarget && closingProgress < 0.2;
     const rotateProgress = ease(clamp01((closingTime - 790) / 210));
     const screenProgress = clamp01((closingTime - 1000) / 150);
     if (closingTarget || closingMs > 0) {
@@ -444,9 +445,8 @@ if (!webglAvailable) {
         layer.el.style.opacity = String(clamp01(opacity));
         layer.line.style.opacity = String(clamp01(opacity));
         layer.dot.style.opacity = String(clamp01(opacity));
-        if (layer.app >= 0) {
-          layer.el.tabIndex = 0;
-          layer.el.style.pointerEvents = "auto";
+        if (layer.el instanceof HTMLButtonElement && layer.el.disabled === labelsReady) {
+          layer.el.disabled = !labelsReady;
         }
       }
     }
@@ -461,7 +461,10 @@ if (!webglAvailable) {
     statusEl.hidden = closingTime <= 0 || closingTime >= 1150;
 
     pb.style.width = `${clamp01(scrollY / maxScroll) * 100}%`;
-    hint.style.opacity = introProgress < 0.02 ? "1" : "0";
+    const hintText = labelsReady ? "Select a → label to jump to its section." : "scroll";
+    if (hint.textContent !== hintText) hint.textContent = hintText;
+    hint.classList.toggle("label-hint", labelsReady);
+    hint.hidden = !labelsReady && (introProgress >= 0.02 || closingTarget);
 
     stage.renderer.render(stage.scene, stage.camera);
   }
