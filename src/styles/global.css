@@ -290,6 +290,12 @@ body {
   line-height: 1.5;
 }
 
+.cv-download {
+  --c: var(--teal);
+  align-self: flex-start;
+  min-height: 44px;
+}
+
 .intro-hint {
   margin-top: 2em;
   font: 500 11px var(--font-mono);
