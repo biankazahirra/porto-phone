@@ -57,7 +57,11 @@ function hasWebGL() {
 }
 const webglAvailable = hasWebGL();
 
-const DECOR: Record<string, string> = { glass: "FRONT GLASS" };
+const DECOR: Record<string, string> = {
+  glass: "FRONT GLASS",
+  camera: "CAMERA",
+  back: "BACK COVER",
+};
 
 function labelFor(layer: Layer) {
   if (layer.app < 0) {
@@ -245,7 +249,6 @@ if (!webglAvailable) {
   stageEl.appendChild(statusEl);
 
   const layers = baseLayers.map((layer) => {
-    const labelEnabled = layer.id !== "back" && layer.id !== "camera";
     const text = labelFor(layer);
     const el = document.createElement(layer.app < 0 ? "div" : "button");
     el.className = "lb";
@@ -263,7 +266,7 @@ if (!webglAvailable) {
         el.addEventListener("click", () => jumpToChapter(layer.app));
       }
     }
-    if (labelEnabled) stageEl.appendChild(el);
+    stageEl.appendChild(el);
 
     const ms: { m: THREE.Material; b: number }[] = [];
     layer.group.traverse((object) => {
@@ -279,8 +282,8 @@ if (!webglAvailable) {
     line.setAttribute("stroke-width", "1");
     dot.setAttribute("r", "2.2");
     dot.setAttribute("fill", layer.accent);
-    if (labelEnabled) leaderSvg.append(line, dot);
-    return { ...layer, el, line, dot, labelEnabled, ms, focus: 0 };
+    leaderSvg.append(line, dot);
+    return { ...layer, el, line, dot, ms, focus: 0 };
   });
 
   for (const layer of layers) group.add(layer.group);
@@ -314,7 +317,7 @@ if (!webglAvailable) {
     stageEl.style.setProperty("--c", next < 0 ? "var(--teal)" : CHAPTERS[next].accent);
 
     for (const layer of layers) {
-      if (layer.labelEnabled) layer.el.classList.toggle("active", next >= 0 && layer.app === next);
+      layer.el.classList.toggle("active", next >= 0 && layer.app === next);
     }
 
     if (next < 0) {
@@ -389,7 +392,7 @@ if (!webglAvailable) {
     const height = canvas.clientHeight;
 
     if (width > 1 && height > 1) {
-      const projected = layers.filter((layer) => layer.labelEnabled).map((layer) => {
+      const projected = layers.map((layer) => {
         V.set(layer.labelX - layer.group.position.x, layer.labelY - layer.group.position.y, 0)
           .applyMatrix4(layer.group.matrixWorld)
           .project(stage.camera);
