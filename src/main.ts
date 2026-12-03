@@ -111,7 +111,7 @@ function itemHtml(item: (typeof CHAPTERS)[number]["items"][number]): string {
     case "timeline":
       return `<div class="tl"><small>${item.period}</small><b>${item.title}</b><p>${item.description}</p></div>`;
     case "action":
-      return `<a class="tg action-link${item.primary ? " primary" : ""}" href="${item.href}"><b>${item.label}</b></a>`;
+      return `<a class="tg action-link" href="${item.href}"><b>${item.label}</b></a>`;
     case "call":
       return `<div class="card"><b>${item.title}</b><p class="mut">${item.from}</p></div>`;
   }
@@ -158,16 +158,6 @@ closingSupport.textContent = CLOSING_COPY.supporting;
 const closingActions = document.createElement("nav");
 closingActions.className = "closing-actions";
 closingActions.setAttribute("aria-label", "Contact and CV");
-const contactActions = CHAPTERS.find((chapter) => chapter.id === "contact")!.items
-  .filter((item) => item.kind === "action");
-const emailAction = contactActions.find((item) => item.kind === "action" && item.href.startsWith("mailto:"));
-if (emailAction?.kind === "action") {
-  const emailLink = document.createElement("a");
-  emailLink.className = "tg action-link primary closing-email";
-  emailLink.href = emailAction.href;
-  emailLink.textContent = emailAction.label;
-  closingActions.appendChild(emailLink);
-}
 const cvLink = document.createElement("a");
 cvLink.className = "tg action-link";
 cvLink.href = "/Bianka_Zahirra_Putri_Master_CV.pdf";

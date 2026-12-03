@@ -19,7 +19,7 @@ export type CvItem =
       href?: string;
     }
   | { kind: "timeline"; period: string; title: string; description: string }
-  | { kind: "action"; label: string; href: string; primary?: boolean }
+  | { kind: "action"; label: string; href: string }
   | { kind: "call"; title: string; from: string };
 
 export type Chapter = {
@@ -284,7 +284,7 @@ export const CHAPTERS: Chapter[] = [
         title: "Let’s connect",
         from: `${CV_META.role} · ${CV_META.location}`,
       },
-      { kind: "action", label: "Email · biankaazahirra@gmail.com", href: `mailto:${CV_META.email}`, primary: true },
+      { kind: "action", label: "Email · biankaazahirra@gmail.com", href: `mailto:${CV_META.email}` },
       { kind: "action", label: `Call · ${CV_META.phone}`, href: phoneHref },
       { kind: "action", label: "WhatsApp", href: whatsappHref },
       { kind: "action", label: "GitHub · biankazahirra", href: CV_META.github },
