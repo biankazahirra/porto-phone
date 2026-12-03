@@ -25,6 +25,7 @@
       <div id="stage">
         <canvas id="gl"></canvas>
         <div id="nogl" hidden>3D is unavailable. The CV is ready below.</div>
+        <button id="chapter-picker" type="button" aria-haspopup="dialog" aria-controls="chapter-sheet">Choose chapter</button>
         <div id="pb"></div>
         <div id="hint">scroll</div>
         <div id="cap"><small></small><b></b><span></span></div>
@@ -45,6 +46,13 @@
       </div>
     </div>
 
+    <dialog id="chapter-sheet" aria-labelledby="sheet-heading">
+      <header>
+        <h2 id="sheet-heading">Chapters</h2>
+        <form method="dialog"><button aria-label="Close chapters">Close</button></form>
+      </header>
+      <nav aria-label="Select chapter"></nav>
+    </dialog>
     <button id="skip">Skip to Contact</button>
     <main id="cv"></main>
     <script type="module" src="/src/main.ts"></script>

@@ -230,6 +230,31 @@ if (!webglAvailable) {
   nogl.hidden = false;
   finishLoading();
 } else {
+  const picker = document.querySelector<HTMLButtonElement>("#chapter-picker")!;
+  const sheet = document.querySelector<HTMLDialogElement>("#chapter-sheet")!;
+  const chapterMenu = sheet.querySelector("nav")!;
+  const chapterNames = CHAPTERS.map((chapter, index) =>
+    `${String(index + 1).padStart(2, "0")}/${String(CHAPTERS.length).padStart(2, "0")} · ${chapter.component} — ${chapter.title}`
+  );
+  const options = chapterNames.map((name, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = name;
+    button.style.setProperty("--c", CHAPTERS[index].accent);
+    button.addEventListener("click", () => {
+      sheet.close();
+      jumpToChapter(index);
+    });
+    chapterMenu.appendChild(button);
+    return button;
+  });
+  picker.addEventListener("click", () => {
+    sheet.showModal();
+    (options.find((button) => button.hasAttribute("aria-current")) ?? options[0]).focus();
+  });
+  desktopQuery.addEventListener("change", () => {
+    if (desktopQuery.matches && sheet.open) sheet.close();
+  });
   const stage = createStage(canvas);
   setProgress(32);
 
@@ -309,6 +334,13 @@ if (!webglAvailable) {
   }
 
   function setActive(next: number) {
+
+
+    picker.textContent = closingTarget ? CLOSING_COPY.captionCode : chapterNames[next] ?? "Choose chapter";
+    options.forEach((button, index) => {
+      if (index === next && !closingTarget) button.setAttribute("aria-current", "location");
+      else button.removeAttribute("aria-current");
+    });
     if (next === active) return;
     const from = layers.map((layer) => layer.focus);
     active = next;
@@ -342,7 +374,7 @@ if (!webglAvailable) {
     const spread = mobile ? 0.5 : 1;
 
     group.rotation.set(...pose.rotation);
-    group.position.set(mobile ? 0.9 : 0.48, pose.position[1], pose.position[2]);
+    group.position.set(mobile ? 0 : 0.48, pose.position[1], pose.position[2]);
     group.scale.setScalar(pose.scale);
 
     const closingTime = reducedMotion && closingTarget ? 1150 : closingMs;
@@ -356,7 +388,7 @@ if (!webglAvailable) {
         pose.rotation[1] * (1 - rotateProgress),
         pose.rotation[2] * (1 - rotateProgress),
       );
-      group.position.set(mobile ? 0.9 : 0.48, pose.position[1] * (1 - closingProgress), 0);
+      group.position.set(mobile ? 0 : 0.48, pose.position[1] * (1 - closingProgress), 0);
     }
 
     for (const [layerIndex, layer] of layers.entries()) {
@@ -392,7 +424,7 @@ if (!webglAvailable) {
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
 
-    if (width > 1 && height > 1) {
+    if (!mobile && width > 1 && height > 1) {
       const projected = layers.map((layer) => {
         V.set(layer.labelX - layer.group.position.x, layer.labelY - layer.group.position.y, 0)
           .applyMatrix4(layer.group.matrixWorld)
@@ -507,6 +539,7 @@ if (!webglAvailable) {
       } else {
         stageEl.classList.remove("closing-active");
         if (active === CHAPTERS.length - 1) {
+          setActive(active);
           const contact = CHAPTERS[CHAPTERS.length - 1];
           const line = specLine(contact.id);
           cap(`${String(CHAPTERS.length).padStart(2, "0")} / ${line.title}`, contact.title, contact.caption);
