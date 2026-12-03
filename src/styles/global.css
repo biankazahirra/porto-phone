@@ -302,6 +302,7 @@ body {
 }
 
 .closing {
+  --c: var(--teal);
   min-height: 110svh;
   padding: 14svh clamp(20px, 4vw, 72px);
   display: flex;

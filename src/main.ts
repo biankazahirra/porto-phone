@@ -150,7 +150,6 @@ const chapterSections = CHAPTERS.map((ch, index) => {
 const closingSection = document.createElement("section");
 closingSection.className = "closing";
 closingSection.id = "closing";
-closingSection.style.setProperty("--c", CHAPTERS.find((chapter) => chapter.id === "contact")!.accent);
 const closingTitle = document.createElement("h1");
 closingTitle.textContent = CLOSING_COPY.headline;
 const closingSupport = document.createElement("p");
