@@ -23,7 +23,7 @@ dist-ssr
 *.sln
 *.sw?
 
-# Local agent tooling
-.opencode/
+# Local tool settings
+/.open*/
 .vercel
 .env*

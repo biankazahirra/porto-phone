@@ -75,7 +75,7 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         kind: "text",
-        text: "IT and administrative operations support professional experienced in procurement documentation, vendor coordination, document control, KPI reporting, and internal process support. I also develop and maintain an internal Laravel and MySQL application for Purchase Requisition, budget planning, and handover workflows.",
+        text: "I support procurement, document control and KPI reporting. When I found myself retyping the same contract details, I built a Laravel and MySQL tool for my own daily work. I’m interested in IT support and systems analysis.",
       },
       {
         kind: "chips",
@@ -125,18 +125,13 @@ export const CHAPTERS: Chapter[] = [
       },
       {
         kind: "skillGroup",
-        category: "Productivity & AI Tools",
+        category: "Productivity Tools",
         skills: [
           "Microsoft Word",
           "Google Docs",
           "Google Sheets",
           "Google Drive",
           "E-Office systems",
-          "ChatGPT",
-          "Claude",
-          "DeepSeek",
-          "OpenCode",
-          "AI agent workflows",
         ],
       },
       {
@@ -228,48 +223,65 @@ export const CHAPTERS: Chapter[] = [
     why: "// why a display? it shows what the device produces",
     items: [
       {
-        kind: "project",
-        title: "ITMS One · Internal Administrative Management Application",
-        description:
-          "Ongoing workplace project at PT Krakatau Sarana Properti. Developed a Laravel and MySQL app for Purchase Requisition, Rencana Anggaran Biaya, and LHSTP workflows, migrating an earlier Microsoft Access process. Supports structured records, document retrieval, and easier revisions and history.",
-        href: "/case-studies/itms-one.html",
-        stack: ["Laravel", "MySQL", "XAMPP", "phpMyAdmin", "Microsoft Access migration"],
+        "kind": "project",
+        "title": "OpsLedger · Document automation",
+        "description": "I built a tool for my daily paperwork so I can reuse contract details across handover reports and find related documents in one place.",
+        "stack": [
+          "Laravel",
+          "MySQL"
+        ],
+        "href": "/case-studies/itms-one.html"
       },
       {
-        kind: "project",
-        title: "Portfolio Engine · Reusable Portfolio Website Template",
-        description:
-          "Ongoing independent project to create a reusable template for multiple personal portfolios, using a real-world portfolio as a pilot to evaluate flexibility.",
-        stack: ["Web development", "Reusable templates", "AI-assisted workflow"],
+        "kind": "project",
+        "title": "Hallistic · Room booking",
+        "description": "I wrote the software requirements specification (SKPL) for our university team’s booking system.",
+        "stack": [
+          "Requirements documentation"
+        ],
+        "href": "https://github.com/biankazahirra/Hallistic"
       },
       {
-        kind: "project",
-        title: "Personal Page & Interactive Portfolio",
-        description:
-          "Built and iteratively refined a personal web presence for professional information, interests, and selected projects, with AI-assisted implementation and hands-on review.",
-        stack: ["Personal website", "Interactive portfolio", "AI-assisted development"],
+        "kind": "project",
+        "title": "Nanti Ingatkan Aku",
+        "description": "I built an offline notebook to remember where I put things, track borrowed items and set reminders.",
+        "stack": [
+          "Flutter",
+          "Riverpod",
+          "SQLite"
+        ],
+        "href": "https://github.com/biankazahirra/Nanti-Ingatkan-Aku"
       },
       {
-        kind: "project",
-        title: "Nanti-Ingatkan-Aku · Personal Reminder Application",
-        description:
-          "Explored a reminder and information-organizing application focused on keeping useful records and reminders accessible.",
-        stack: ["Personal productivity", "AI-assisted development"],
+        "kind": "project",
+        "title": "Glyvia · Android logbook",
+        "description": "A personal Android project for recording glucose readings and reviewing earlier entries.",
+        "stack": [
+          "Kotlin",
+          "Jetpack Compose",
+          "Room"
+        ],
+        "href": "https://github.com/biankazahirra/glyvia"
       },
       {
-        kind: "project",
-        title: "Hallistic · Academic Building Booking System",
-        description:
-          "Contributed interface work and project documentation to a web-based university booking system backed by MySQL.",
-        stack: ["Web development", "MySQL", "UI", "Documentation"],
+        "kind": "project",
+        "title": "PROPLAN · Project planning",
+        "description": "A university group project exploring how to organize project plans in a desktop application.",
+        "stack": [
+          "JavaFX",
+          "MySQL"
+        ]
       },
       {
-        kind: "project",
-        title: "PROPLAN · Project Planning Information System",
-        description:
-          "Led a student team building a project-planning information system and coordinated team activities while contributing to implementation.",
-        stack: ["Java", "MySQL", "Team coordination"],
-      },
+        "kind": "project",
+        "title": "Teardown portfolio",
+        "description": "I turned my résumé into a phone you can take apart by scrolling. Each component reveals a chapter of my experience.",
+        "stack": [
+          "TypeScript",
+          "Vite"
+        ],
+        "href": "https://github.com/biankazahirra/porto-phone"
+      }
     ],
   },
   {

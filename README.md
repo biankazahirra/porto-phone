@@ -1,6 +1,8 @@
 # Teardown Portfolio
 
-Scrollytelling CV. Scroll to take the device apart; each component is a chapter.
+[Explore the live portfolio](https://biankazahirra-portfolio.vercel.app/)
+
+Scroll to take a phone apart. Each component reveals part of my résumé, from skills and experience to selected projects. The display links to my OpsLedger case study and public repositories.
 
 ## Develop
 

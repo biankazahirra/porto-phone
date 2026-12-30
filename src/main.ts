@@ -74,7 +74,7 @@ function labelFor(layer: Layer) {
 }
 
 function caseStudyLink(href?: string): string {
-  return href ? `<a class="case-study-link" href="${href}">View case study</a>` : "";
+  return href ? `<a class="case-study-link" href="${href}">${href.startsWith("https://github.com/") ? "View repository" : "View case study"}</a>` : "";
 }
 
 const circuitTrace = `<svg class="circuit-trace" aria-hidden="true" focusable="false" viewBox="0 0 116 16">
