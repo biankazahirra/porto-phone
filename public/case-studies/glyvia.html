@@ -1,1 +1,43 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Glyvia | Bianka Zahirra Putri</title><style>body{background:#faf9f3;color:#173a30;margin:0;font:18px/1.55 system-ui}main{max-width:720px;margin:auto;padding:5vw 6vw}a{color:#235f4d}h1{font:normal clamp(60px,12vw,108px)/1 Georgia;margin:36px 0 10px}h2{font:normal 32px Georgia;margin:38px 0 8px}aside{background:#e1eadf;padding:24px;border-radius:16px;margin:24px 0}small{letter-spacing:1px}strong{display:block;font-size:24px}footer{border-top:1px solid #acbaa9;margin-top:36px;padding:20px 0}</style><main><a href="/">← Bianka Zahirra Putri</a><h1>Glyvia</h1><small>ANDROID GLUCOSE JOURNAL · PERSONAL PROJECT</small><p>I built Glyvia to make it easier to review glucose readings alongside the notes and insulin records that give them context.</p><h2>One reading, two imports</h2><p>A compatible Bluetooth meter can send a measurement that is already in the journal. Counting it twice could distort a trend, so I added duplicate checks to the import process.</p><aside><small>ILLUSTRATIVE EXAMPLE · FICTIONAL DATA</small><strong>08:15 · 108 mg/dL</strong>First import → one entry in the journal<br>Same measurement imported again → still one entry</aside><h2>Keeping the journal usable offline</h2><p>I used Kotlin and Jetpack Compose for the Android app and Room for local storage. Users can enter readings manually, review charts and export reports. Sync and sharing with a linked viewer are optional.</p><h2>What I tested</h2><p>Unit tests cover Bluetooth data parsing, duplicate detection, sync merges, chart data and exports. Pairing, reconnection and notification delivery still need checks on physical devices.</p><p>Glyvia is a record-keeping project and has not been clinically validated.</p><footer><a href="https://github.com/biankazahirra/glyvia">Explore source code and tests ↗</a></footer></main></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Bianka Zahirra Putri built an offline Android glucose journal and handled duplicate Bluetooth imports.">
+  <title>Glyvia · Case study · Bianka Zahirra Putri</title>
+  <link rel="icon" href="/favicon.svg">
+  <style>
+    :root { color-scheme: dark; background: #070b12; color: #e8eef5; font: 105%/1.65 system-ui, sans-serif; }
+    body { max-width: 64ch; margin: auto; padding: 2rem clamp(1.25rem, 5vw, 4rem) 4rem; }
+    a { color: #c4b5fd; text-underline-offset: .25em; }
+    header { margin: 3rem 0 2rem; padding-bottom: 1rem; border-bottom: 1px solid #424054; }
+    header small { font-family: monospace; color: #c4b5fd; }
+    h1 { font-size: clamp(2.75rem, 9vw, 5rem); line-height: 1; margin: .3em 0; }
+    h2 { margin: 2rem 0 .4rem; font-size: 1.3rem; }
+    p { margin: .5rem 0; }
+  </style>
+</head>
+<body>
+  <a href="/#chapter-projects">← Back to portfolio</a>
+  <main>
+    <header>
+      <small>Personal project · Android glucose journal</small>
+      <h1>Glyvia</h1>
+      <p>I built Glyvia to make it easier to review glucose readings alongside the notes and insulin records that give them context.</p>
+    </header>
+    <section><h2>One reading, two imports</h2>
+      <p>A compatible Bluetooth meter can send a measurement that is already in the journal. Counting it twice could distort a trend, so I added duplicate checks to the import process.</p>
+      <p><strong>Example with fictional data</strong><br>
+        Importing a reading of 108 mg/dL at 08:15 creates one journal entry. Importing the same measurement again leaves just that one entry.</p>
+    </section>
+    <section><h2>Keeping the journal usable offline</h2>
+      <p>I used Kotlin and Jetpack Compose for the Android app and Room for local storage. Users can enter readings manually, review charts and export reports. Sync and sharing with a linked viewer are optional.</p>
+    </section>
+    <section><h2>What I tested</h2>
+      <p>Unit tests cover Bluetooth data parsing, duplicate detection, sync merges, chart data and exports. Pairing, reconnection and notification delivery still need checks on physical devices.</p>
+      <p>Glyvia is a record-keeping project and has not been clinically validated.</p>
+      <a href="https://github.com/biankazahirra/glyvia">Explore source code and tests on GitHub →</a>
+    </section>
+  </main>
+</body>
+</html>
