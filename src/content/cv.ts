@@ -224,6 +224,17 @@ export const CHAPTERS: Chapter[] = [
     items: [
       {
         "kind": "project",
+        "title": "Glyvia · Android glucose journal",
+        "description": "I built a glucose journal that imports readings from compatible Bluetooth meters, checks for duplicates and keeps notes and insulin records on the device.",
+        "stack": [
+          "Kotlin",
+          "Jetpack Compose",
+          "Room"
+        ],
+        "href": "/case-studies/glyvia.html"
+      },
+      {
+        "kind": "project",
         "title": "OpsLedger · Document automation",
         "description": "I built a tool for my daily paperwork so I can reuse contract details across handover reports and find related documents in one place.",
         "stack": [
@@ -251,17 +262,6 @@ export const CHAPTERS: Chapter[] = [
           "SQLite"
         ],
         "href": "https://github.com/biankazahirra/Nanti-Ingatkan-Aku"
-      },
-      {
-        "kind": "project",
-        "title": "Glyvia · Android logbook",
-        "description": "A personal Android project for recording glucose readings and reviewing earlier entries.",
-        "stack": [
-          "Kotlin",
-          "Jetpack Compose",
-          "Room"
-        ],
-        "href": "https://github.com/biankazahirra/glyvia"
       },
       {
         "kind": "project",
